@@ -1,0 +1,4 @@
+{
+ "path_prefix_map": [["full_stack.mrcs", "EMD-53910_MICAL1-NADP_complex/MICAL1-RED-16sep24_cm01_J53.mrcs"]],
+ "comment": "The star names the stack full_stack.mrcs; the only stack deposited next to it is MICAL1-RED-16sep24_cm01_J53.mrcs (68G in the directory listing). Slice indices come from rlnImageName."
+}

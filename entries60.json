@@ -1,0 +1,3158 @@
+[
+ {
+  "id": "EMPIAR-10317",
+  "arm": "realistic",
+  "emdb_res": 2.8,
+  "entry_gb": 7100.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/10317/data/Particles/1p5mln-TmrAB-stack.star",
+  "file_size_mb": 627.27,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job004/Rawdata/FoilHole_12406094_Data_12397582_12397583_20181213_1832-251882.mrc",
+  "evidence": "_rlnMicrographName holds EPU names with a YYYYMMDD_HHMM timestamp plus a running suffix (20181213_1832-251882 at the head, 20181212_2221-250349 at the tail), so particles can be sorted by time although the file itself is not in time order (head is 13 Dec, tail is 12 Dec). Last row is image 1547017 of a single restacked .mrcs, matching the 1.5 M set described as after one round of 3D cleaning, i.e. larger than a final refined set; 3263 raw movies are deposited.",
+  "imagesets": [
+   {
+    "name": "Unaligned multi-frame micrographs of a heterodimeric ABC exporter TmrAB (EQ-mutant) in multiple ATP/ADP bound conformations",
+    "category": "micrographs - multiframe",
+    "directory": "data/Micrographs",
+    "num_images_or_tilt_series": 3263,
+    "picked_particles_file_pattern": "data/Particles/1p5mln-TmrAB-stack.star",
+    "picked_particles_directory": "data/Particles",
+    "micrographs_file_pattern": "data/Micrographs/*.mrc",
+    "data_format": "MRC",
+    "details": "Unaligned, gain-corrected, 40-frame movies, recorded automatically with EPU, using K2 camera in counting mode on a Titan Krios microscope operated at 300 kV at a nominal magnification of 130 000, corresponding to a pixel size of 1.077 \u00c5. The total electron dose per micrograph - approximately 62 elec"
+   },
+   {
+    "name": "TmrAB(EQ) particles in multiple conformations after one round of cleaning in 3D",
+    "category": "picked particles - multiframe - unprocessed",
+    "directory": "data/Particles",
+    "num_images_or_tilt_series": 1547017,
+    "picked_particles_file_pattern": "data/Particles/1p5mln-TmrAB-stack.star",
+    "picked_particles_directory": "data/Particles",
+    "micrographs_file_pattern": "data/Micrographs/*.mrc",
+    "data_format": "MRCS",
+    "details": "1.5 mln particle stack (box size - 256 pixels, 1.077 \u00c5/pixel) of TmrAB(EQ) in multiple conformations after a single round of cleaning in 3D (particles picked and extracted in Relion-3)."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-10336",
+  "arm": "clean",
+  "emdb_res": 10.5,
+  "entry_gb": 677.3,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/10336/data/particles/GG7-2_refined-particles.star",
+  "file_size_mb": 13.75,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job006/GG7_2/GG7_2_31kx_df1-2_5_60eA_001.mrc",
+  "evidence": "_rlnMicrographName carries a running 3-digit index (\u2026_001 at file start, \u2026_141 at 3 MB, \u2026_631 at file end; 632 movies deposited), and the file is already sorted by it; no timestamp, so order rests on the index being the acquisition counter. File size / mean row length gives about 27.9k rows, matching the 27,889 refined particles (RELION 3.0-style star with angles and random subsets).",
+  "imagesets": [
+   {
+    "name": "Single-particle images of the PARP2-nucleosome complex",
+    "category": "picked particles - single frame - unprocessed",
+    "directory": "data/particles",
+    "num_images_or_tilt_series": 27889,
+    "picked_particles_file_pattern": "data/particles/GG7-2_refined-particles.star",
+    "picked_particles_directory": "data/particles",
+    "micrographs_file_pattern": "data/GG7_2/GG7.2_31kx_df1-2.5_60eA_*.mrcs",
+    "data_format": "MRCS",
+    "details": "Particles used for 3D refinement and post-processing in RELION."
+   },
+   {
+    "name": "Unaligned multi-frame micrographs of the PARP2-nucleosome complex",
+    "category": "micrographs - multiframe",
+    "directory": "data/GG7_2",
+    "num_images_or_tilt_series": 632,
+    "picked_particles_file_pattern": "data/particles/GG7-2_refined-particles.star",
+    "picked_particles_directory": "data/particles",
+    "micrographs_file_pattern": "data/GG7_2/GG7.2_31kx_df1-2.5_60eA_*.mrcs",
+    "data_format": "MRCS",
+    "details": "Raw movies."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-10342",
+  "arm": "clean",
+  "emdb_res": 3.3,
+  "entry_gb": 4000.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/10342/data/Subtracted/subtracted_particles.star",
+  "file_size_mb": 172.5,
+  "software": "relion",
+  "micrograph_name_example": "Warp/07Sep/average/bna_h1_s1_i0001_movie_Sep07_19.39.38.mrc",
+  "evidence": "RELION 3.1 star with _rlnMicrographName; names in the sampled head (07Sep) and tail (30Aug) carry a month-day and HH.MM.SS timestamp (no year) plus an i#### index, so sorting by timestamp gives collection order; file order is by name, not time (i0001 holds both Sep07 and Sep08 exposures). The third session (190911, eBIC EPU names) was not in the sampled ranges. Size implies about 409k rows against 403,991 declared, described as particles used for the final reconstruction; raw TIFF movies for all three sessions are deposited.",
+  "imagesets": [
+   {
+    "name": "Unaligned multi-frame micrographs",
+    "category": "micrographs - multiframe",
+    "directory": "data/Movies/190830",
+    "num_images_or_tilt_series": 9026,
+    "picked_particles_file_pattern": "data/Subtracted/subtracted_particles.star",
+    "picked_particles_directory": "data/Subtracted/",
+    "micrographs_file_pattern": "data/Movies/190830/*.tif",
+    "data_format": "TIFF",
+    "details": "data/Movies/190830 contains unaligned movies related to collection \"LMB Krios2-1\". The \"_hn_\"-portion of the filename, where n=1-9, denotes the hole position within the 3x3 image-shift acquisition matrix. Two exposures per hole are differentiated by the time-stamp portion of the filename (~20 second"
+   },
+   {
+    "name": "Unaligned multi-frame micrographs",
+    "category": "micrographs - multiframe",
+    "directory": "data/Movies/190907",
+    "num_images_or_tilt_series": 6808,
+    "picked_particles_file_pattern": "data/Subtracted/subtracted_particles.star",
+    "picked_particles_directory": "data/Subtracted/",
+    "micrographs_file_pattern": "data/Movies/190907/*.tif",
+    "data_format": "TIFF",
+    "details": "data/Movies/190907 contains unaligned movies related to collection \"LMB Krios2-2\". The \"_hn_\"-portion of the filename, where n=1-9, denotes the hole position within the 3x3 image-shift acquisition matrix. Two exposures per hole are differentiated by the time-stamp portion of the filename (~20 second"
+   },
+   {
+    "name": "Unaligned multi-frame micrographs",
+    "category": "micrographs - multiframe",
+    "directory": "data/Movies/190911",
+    "num_images_or_tilt_series": 2747,
+    "picked_particles_file_pattern": "data/Subtracted/subtracted_particles.star",
+    "picked_particles_directory": "data/Subtracted/",
+    "micrographs_file_pattern": "data/Movies/190911/*.tif",
+    "data_format": "TIFF",
+    "details": "data/Movies/190911 contains unaligned movies related to collection \"DLS eBIC Krios1\". Two exposures per hole are differentiated by the two fields following \"_Data_\" in the filename. Micrographs were collected with a nominal stage-tilt of 30deg. The files were written as gain-unnormalised integer MRC"
+   },
+   {
+    "name": "Nanodisc subtracted particles",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data/Subtracted",
+    "num_images_or_tilt_series": 403991,
+    "picked_particles_file_pattern": "data/Subtracted/subtracted_particles.star",
+    "picked_particles_directory": "data/Subtracted",
+    "micrographs_file_pattern": "data/Subtracted",
+    "data_format": "MRCS",
+    "details": "Nanodisc-subtracted particles used for final reconstruction. \n\n/data/Masks/for_refinement.mrc is the mask used for refinement. \n\n/data/Masks/initial_subtraction.mrc is the mask used for initial subtraction of nanodisc density."
+   },
+   {
+    "name": "Nanodisc-reinstated particles",
+    "category": "picked particles - multiframe - unprocessed",
+    "directory": "data/Reverted",
+    "num_images_or_tilt_series": 403991,
+    "picked_particles_file_pattern": "data/Reverted/reverted_particles.star",
+    "picked_particles_directory": "data/Reverted/Particles/190*/",
+    "micrographs_file_pattern": "data/Reverted",
+    "data_format": "MRCS",
+    "details": "Refined subtracted particles reverted to original particle images; suitable for calculating or refining the complex with nanodisc-signal contribution."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-10373",
+  "arm": "clean",
+  "emdb_res": 6.5,
+  "entry_gb": 1300.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/10373/data/EMStack_em_061/stack.star",
+  "file_size_mb": 36.04,
+  "software": "relion",
+  "micrograph_name_example": "Micrographs/20190413_Origami_109_0001.mrc",
+  "evidence": "_rlnMicrographName is present (older RELION star, one data block, particles in a single stack.mrcs numbered 1..68482) with names carrying running indices and, for some sessions, a date: 20190413_Origami_109_0001, Collection_165_0008, TA_Origami_20190426_99_0009. Caveat: several sessions with different prefixes are merged and the Collection_ prefix has no date, so order is recoverable within a session but the cross-session order is only partly encoded. Last sampled row is particle 0068482, matching the 68,482 final-refinement set; deposited micrographs are motion-corrected single frames (15,658), not movies.",
+  "imagesets": [
+   {
+    "name": "DNA Origami Goniometers in complex with BurrH DNA binding protein",
+    "category": "micrographs - single frame",
+    "directory": "data/Micrographs",
+    "num_images_or_tilt_series": 15658,
+    "picked_particles_file_pattern": "data/EMStack_em_061/stack.star",
+    "picked_particles_directory": "data/EMStack_em_061",
+    "micrographs_file_pattern": "data/Micrographs/*.mrc",
+    "data_format": "MRC",
+    "details": "Micrographs are motion-corrected and dose weighted. CTF parameters are available in micrographs.star file."
+   },
+   {
+    "name": "BurrH particle set used for the final refinement",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data/EMStack_em_061",
+    "num_images_or_tilt_series": 68482,
+    "picked_particles_file_pattern": "data/EMStack_em_061/stack.star",
+    "picked_particles_directory": "data/EMStack_em_061",
+    "micrographs_file_pattern": "data/Micrographs/*.mrc",
+    "data_format": "MRCS",
+    "details": "Final particle stack used for BurrH refinement. Reconstruction parameters are in stack.star."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-10395",
+  "arm": "clean",
+  "emdb_res": 3.1,
+  "entry_gb": 26.8,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/10395/data/copolymer_LH_job1415.star",
+  "file_size_mb": 33.3,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job1057/micrographs_15May2017_Polara_31K/polishing_May2017/IST1_CHMP1B_membrane_0001.mrc",
+  "evidence": "_rlnMicrographName present; names carry a running index and the path carries the session date (head: micrographs_15May2017_Polara_31K/.../IST1_CHMP1B_membrane_0001..0418; tail: micrographs_10April2017/polish_raw_stacks/stack_3241.mrc), so order is recoverable by session date then index, though the two sessions use different naming and the April session appears after the May one in the file. Last row is 057915@copolymer_LH_job1415.mrcs, matching the 57,915 declared, and the star has refined angles, so this is the final helical set only; no micrographs deposited.",
+  "imagesets": [
+   {
+    "name": "copolymer_LH_job1415.mrcs",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data",
+    "num_images_or_tilt_series": 57915,
+    "picked_particles_file_pattern": "data/copolymer_LH_job1415.star",
+    "picked_particles_directory": "data/copolymer_LH_job1415.star",
+    "micrographs_file_pattern": "data/copolymer_LH_job1415.mrcs",
+    "data_format": "MRCS",
+    "details": "The star file corresponds with RELION helical reconstruction of the particle stack."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-10396",
+  "arm": "clean",
+  "emdb_res": 3.2,
+  "entry_gb": 30.6,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/10396/data/copolymer_RH_job1357.star",
+  "file_size_mb": 38.37,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job1057/micrographs_15May2017_Polara_31K/polishing_May2017/IST1_CHMP1B_membrane_0002.mrc",
+  "evidence": "_rlnMicrographName is present and names carry a running index within two sessions whose dates are in the path (micrographs_15May2017_Polara_31K/.../IST1_CHMP1B_membrane_0002.mrc at the start, micrographs_10April2017/polish_raw_stacks/stack_3245.mrc at the end), so order is recoverable as session date plus index; there is no per-exposure timestamp and the file lists the May session before the April one. Row count estimated from file size is about 68k against 66,149 declared (last _rlnImageName is 066149@), a single RELION 2-style helical refinement stack with no micrographs deposited.",
+  "imagesets": [
+   {
+    "name": "Processed particle stack for a cryoEM helical reconstruction of membrane-bound ESCRT-III filament composed of CHMP1B+IST1 (right-handed)",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data",
+    "num_images_or_tilt_series": 66149,
+    "picked_particles_file_pattern": "data/copolymer_RH_job1357.star",
+    "picked_particles_directory": "data/",
+    "micrographs_file_pattern": "",
+    "data_format": "MRCS",
+    "details": "The star file corresponds to RELION helical reconstruction of the particle stack."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-10409",
+  "arm": "realistic",
+  "emdb_res": 2.9,
+  "entry_gb": 3000.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/10409/data/all_SARSCoV2_nsp12_net_4.star",
+  "file_size_mb": 300.7,
+  "software": "other (Warp extraction, RELION-format star)",
+  "micrograph_name_example": "HH691_funky_RNA_tilt30_300_0001_Apr21_16.16.07.tif",
+  "evidence": "_rlnMicrographName carries a running index plus month-day and clock time (first rows HH691_funky_RNA_tilt30_300_0001_Apr21_16.16.07.tif, last rows HH691_grid20_tilt30_1346_0003_Apr24_21.21.10.tif), and the sampled head and tail are already in time order. This star is the full Warp-picked set (1,385,860 per the imageset); refined subsets Map1/2/3_Refine3D.star are deposited alongside but were not sampled, and both rounds of raw TIF movies are deposited.",
+  "imagesets": [
+   {
+    "name": "Unaligned TIF movies of SARS-CoV2 RdRp in complex with nsp7, nsp8 and RNA (part 1)",
+    "category": "micrographs - multiframe",
+    "directory": "data/data_tilt30_round1",
+    "num_images_or_tilt_series": 3092,
+    "picked_particles_file_pattern": "data/data_tilt30_round1/matching/HH691_funky_RNA_tilt30_*_SARSCoV2_nsp12_net_4.star",
+    "picked_particles_directory": "data/data_tilt30_round1/matching/",
+    "micrographs_file_pattern": "data/data_tilt30_round1/HH691_funky_RNA_tilt30_*.tif",
+    "data_format": "TIFF",
+    "details": "Movies are from K3 (non-superres) and uncorrected (gain can be found in ./gain subfolders). Each LZW compressed.tif movie is accompanied with its respective .xml metadata file generated by Warp. Movies contain 80 frames collected over 2.2 seconds with a total dose of 60 e-/A2. Data was collected at "
+   },
+   {
+    "name": "Unaligned TIF movies of SARS-CoV2 RdRp in complex with nsp7, nsp8 and RNA (part 2)",
+    "category": "micrographs - multiframe",
+    "directory": "data/data_tilt30_round2",
+    "num_images_or_tilt_series": 5076,
+    "picked_particles_file_pattern": "data/data_tilt30_round2/matching/HH691_grid20_tilt30_*_SARSCoV2_nsp12_net_4.star",
+    "picked_particles_directory": "data/data_tilt30_round2/matching",
+    "micrographs_file_pattern": "data/data_tilt30_round2/HH691_grid20_tilt30_*.tif",
+    "data_format": "TIFF",
+    "details": "Movies are from K3 (non-superres) and uncorrected (gain can be found in ./gain subfolders). Each LZW compressed.tif movie is accompanied with its respective .xml metadata file generated by Warp. Movies contain 80 frames collected over 2.2 seconds with a total dose of 60 e-/A2. Data was collected at "
+   },
+   {
+    "name": "Warp picked and extracted particles",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/particles",
+    "num_images_or_tilt_series": 1385860,
+    "picked_particles_file_pattern": "data/all_SARSCoV2_nsp12_net_4.star",
+    "picked_particles_directory": "data/particles",
+    "micrographs_file_pattern": "",
+    "data_format": "MRCS",
+    "details": "Particles were picked and extracted using Warp."
+   },
+   {
+    "name": "Reextraced particles at 1.3 A/px (for Map2 and Map3)",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/particles",
+    "num_images_or_tilt_series": 415690,
+    "picked_particles_file_pattern": "data/all_reextract160A.star",
+    "picked_particles_directory": "data/particles",
+    "micrographs_file_pattern": "",
+    "data_format": "MRCS",
+    "details": "Particles from Map1 were reextraced using Relion 3 at 1.3 A/px. Refer to ED Figure 1 of the paper."
+   },
+   {
+    "name": "Refined particles (Map 1)",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/particles",
+    "num_images_or_tilt_series": 417736,
+    "picked_particles_file_pattern": "data/Map1_Refine3D.star",
+    "picked_particles_directory": "data/particles",
+    "micrographs_file_pattern": "",
+    "data_format": "MRCS",
+    "details": "Refined particles for Map1 (refer to ED Figure 1 of the paper)."
+   },
+   {
+    "name": "Refined particles (Map 2)",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/particles",
+    "num_images_or_tilt_series": 172369,
+    "picked_particles_file_pattern": "data/Map2_Refine3D.star",
+    "picked_particles_directory": "data/particles",
+    "micrographs_file_pattern": "",
+    "data_format": "MRCS",
+    "details": "Refined particles for Map2 (refer to ED Figure 1 of the paper)."
+   },
+   {
+    "name": "Refined particles (Map 3)",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/particles",
+    "num_images_or_tilt_series": 172369,
+    "picked_particles_file_pattern": "data/Map3_Refine3D.star",
+    "picked_particles_directory": "data/particles",
+    "micrographs_file_pattern": "",
+    "data_format": "MRCS",
+    "details": "Refined particles for Map3 (refer to ED Figure 1 of the paper)."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-10465",
+  "arm": "clean",
+  "emdb_res": 2.5,
+  "entry_gb": 6800.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/10465/data/highres_nuc_final_particles/highres_nuc_particles.star",
+  "file_size_mb": 286.72,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job002/Movies/disk_1/FoilHole_11640130_Data_11644032_11644034_20200312_182837_fractions.mrc",
+  "evidence": "_rlnMicrographName holds EPU names with YYYYMMDD_HHMMSS timestamps and the session folder (disk_1 20200312_182837 at the head, session_2_grid_2 20200406_084340 at the tail); last row is image 636505, matching the final Refine3D set. Only highres_nuc_particles.star was sampled (first head request returned 403, retry succeeded); the sibling hexasome_particles.star (180.6 MB) was only HEAD-checked, and both are described as final Refine3D particles.",
+  "imagesets": [
+   {
+    "name": "Unaligned movies of the nucleosome - ALC1-linker complex - session_1_disk_1",
+    "category": "micrographs - multiframe",
+    "directory": "data/disk_1",
+    "num_images_or_tilt_series": 2852,
+    "picked_particles_file_pattern": "data/*_final_particles/*_particles.star",
+    "picked_particles_directory": "data/*_final_particles",
+    "micrographs_file_pattern": "data/disk_1/*.tiff",
+    "data_format": "TIFF",
+    "details": "60 gain-corrected frames per movie, collected on Titan Krios with K3 in counting mode."
+   },
+   {
+    "name": "Unaligned movies of the nucleosome - ALC1-linker complex - session_1_disk_2",
+    "category": "micrographs - multiframe",
+    "directory": "data/disk_2",
+    "num_images_or_tilt_series": 5984,
+    "picked_particles_file_pattern": "data/*_final_particles/*_particles.star",
+    "picked_particles_directory": "data/*_final_particles",
+    "micrographs_file_pattern": "data/disk_2/*.tiff",
+    "data_format": "TIFF",
+    "details": "60 gain-corrected frames per movie, collected on Titan Krios with K3 in counting mode."
+   },
+   {
+    "name": "Unaligned movies of the nucleosome - ALC1-linker complex - session_1_disk_3",
+    "category": "micrographs - multiframe",
+    "directory": "data/disk_3",
+    "num_images_or_tilt_series": 2287,
+    "picked_particles_file_pattern": "data/*_final_particles/*_particles.star",
+    "picked_particles_directory": "data/*_final_particles",
+    "micrographs_file_pattern": "data/disk_3/*.tiff",
+    "data_format": "TIFF",
+    "details": "60 gain-corrected frames per movie, collected on Titan Krios with K3 in counting mode."
+   },
+   {
+    "name": "Unaligned movies of the nucleosome - ALC1-linker complex - session_2_grid_1",
+    "category": "micrographs - multiframe",
+    "directory": "data/session_2_grid_1",
+    "num_images_or_tilt_series": 6155,
+    "picked_particles_file_pattern": "data/*_final_particles/*_particles.star",
+    "picked_particles_directory": "data/*_final_particles",
+    "micrographs_file_pattern": "data/session_2_grid_1/*.tiff",
+    "data_format": "TIFF",
+    "details": "60 gain-corrected frames per movie, collected on Titan Krios with K3 in counting mode."
+   },
+   {
+    "name": "Unaligned movies of the nucleosome - ALC1-linker complex - session_2_grid_2",
+    "category": "micrographs - multiframe",
+    "directory": "data/session_2_grid_2",
+    "num_images_or_tilt_series": 2619,
+    "picked_particles_file_pattern": "data/*_final_particles/*_particles.star",
+    "picked_particles_directory": "data/*_final_particles",
+    "micrographs_file_pattern": "data/session_2_grid_2/*.tiff",
+    "data_format": "TIFF",
+    "details": "60 gain-corrected frames per movie, collected on Titan Krios with K3 in counting mode."
+   },
+   {
+    "name": "Particles of the high-resolution nucleosome class",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data/highres_nuc_final_particles",
+    "num_images_or_tilt_series": 636505,
+    "picked_particles_file_pattern": "data/highres_nuc_final_particles/highres_nuc_particles.star",
+    "picked_particles_directory": "data/highres_nuc_final_particles",
+    "micrographs_file_pattern": "data/*/*.tiff",
+    "data_format": "MRCS",
+    "details": "Particles from final Refine3D job in RELION-3.1-5857e1 for the high-resolution nucleosome class."
+   },
+   {
+    "name": "Particles of the hexasome class",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data/hexasome_final_particles",
+    "num_images_or_tilt_series": 414605,
+    "picked_particles_file_pattern": "data/hexasome_final_particles/hexasome_particles.star",
+    "picked_particles_directory": "data/hexasome_final_particles",
+    "micrographs_file_pattern": "data/*/*.tiff",
+    "data_format": "MRCS",
+    "details": "Particles from final Refine3D job in RELION-3.1-5857e1 for the hexasome class."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-10470",
+  "arm": "clean",
+  "emdb_res": 2.9,
+  "entry_gb": 391.7,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/10470/data/final_particle_stack/EMDB_4578_final_particle_stack.star",
+  "file_size_mb": 86.14,
+  "software": "relion",
+  "micrograph_name_example": "weightsum/corrected_FoilHole_25286201_Data_25286850_25286851_20180525_1817_Fractions_DW.mrc",
+  "evidence": "_rlnMicrographName holds EPU names with date and HHMM time (20180525_1817 at the start, 20180525_1929 at 3 MB, 20180527_2231 at the end), so particles sort by collection time to minute resolution and the file appears already in that order. About 144.5k rows estimated from size, matching the 144,526 final particles; deposited micrographs are aligned dose-weighted sums, not movies.",
+  "imagesets": [
+   {
+    "name": "Aligned and doseweighted micrographs of yeast fatty acid synthase",
+    "category": "micrographs - single frame",
+    "directory": "data/micrographs",
+    "num_images_or_tilt_series": 5384,
+    "picked_particles_file_pattern": "data/final_particle_stack/EMDB_4578_final_particle_stack.star",
+    "picked_particles_directory": "data/final_particle_stack/EMDB_4578_final_particle_stack.mrcs",
+    "micrographs_file_pattern": "data/micrographs/subdir_[0..1]/*.mrc",
+    "data_format": "MRC",
+    "details": "micrographs have been split into two sub directories subdir_0 and subdir_1."
+   },
+   {
+    "name": "final_particle_stack",
+    "category": "picked particles - single frame - unprocessed",
+    "directory": "data/final_particle_stack",
+    "num_images_or_tilt_series": 144526,
+    "picked_particles_file_pattern": "data/final_particle_stack/EMDB_4578_final_particle_stack.star",
+    "picked_particles_directory": "data/final_particle_stack",
+    "micrographs_file_pattern": "data/micrographs/subdir_*/*",
+    "data_format": "MRCS",
+    "details": "Particles picked from data/micrographs."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-10483",
+  "arm": "clean",
+  "emdb_res": 2.9,
+  "entry_gb": 36.2,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/10483/data/ADP/ADP.star",
+  "file_size_mb": 72.23,
+  "software": "relion",
+  "micrograph_name_example": "mics/stack_0001_motion2_DW.mrc",
+  "evidence": "_rlnMicrographName holds a running index with no timestamp: mics/stack_0001_motion2_DW.mrc at the top through mics2/stack_2160_motion2_DW.mrc at the end, across two folders (Extract/job016/mics and Extract/job022/mics2), and the file is already sorted by it. The index is a sequence number that most likely follows collection order but that is not provable from the file, and the relative order of mics versus mics2 is assumed. File size / ~448 bytes per row gives about 169k rows against 168,430 listed, so it is the refined set (has _rlnRandomSubset); no micrographs are deposited.",
+  "imagesets": [
+   {
+    "name": "The ISWI-NCP complex in the ADP-bound state",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data",
+    "num_images_or_tilt_series": 168430,
+    "picked_particles_file_pattern": "data/ADP/ADP.star",
+    "picked_particles_directory": "data/ADP/Extract",
+    "micrographs_file_pattern": "",
+    "data_format": "MRCS",
+    "details": ""
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-10532",
+  "arm": "clean",
+  "emdb_res": 2.9,
+  "entry_gb": 1200.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/10532/data/03_Refined_Particles/P30_J363_particles/P30_J363_particles_exported.cs",
+  "file_size_mb": 86.5,
+  "software": "cryosparc",
+  "micrograph_name_example": "J306/motioncorrected/FoilHole_24139828_Data_24136362_24136364_20200224_140610_Fractions_patch_aligned_doseweighted.mrc",
+  "evidence": "The .cs header declares 128305 records (equal to the imageset count) with location/micrograph_path, blob/path and motion/path; decoded records carry EPU names with date and time (20200224_140610 at the start, 20200224_145020 at the end of the file). Only the final refined J363 set is deposited.",
+  "imagesets": [
+   {
+    "name": "Unaligned Falcon IV movies",
+    "category": "micrographs - multiframe",
+    "directory": "data/01_Raw_Frames",
+    "num_images_or_tilt_series": 1556,
+    "picked_particles_file_pattern": "data/03_Refined_Particles/P30_J363_particles/P30_J363_particles_exported.cs",
+    "picked_particles_directory": "data/03_Refined_Particles/P30_J363_particles/",
+    "micrographs_file_pattern": "data/02_Aligned_Micrographs/motioncorrected/*doseweighted.mrc",
+    "data_format": "MRCS",
+    "details": "1,556 movies were acquired from one grid with hemagglutinin prepared with the BIU device. The calibrated pixel size was 1.03 \u00c5. Movies were collected for 9 sec with 29 exposure fractions, a camera exposure rate of ~5 e\u2013/pix/sec, and a total specimen exposure of ~40 e-/\u00c52. No objective aperture was u"
+   },
+   {
+    "name": "Aligned micrographs",
+    "category": "micrographs - single frame",
+    "directory": "data/02_Aligned_Micrographs/motioncorrected",
+    "num_images_or_tilt_series": 1556,
+    "picked_particles_file_pattern": "data/03_Refined_Particles/P30_J363_particles/P30_J363_particles_exported.cs",
+    "picked_particles_directory": "data/03_Refined_Particles/P30_J363_particles/",
+    "micrographs_file_pattern": "data/02_Aligned_Micrographs/motioncorrected/*doseweighted.mrc",
+    "data_format": "MRC",
+    "details": "Micrographs were aligned using cryoSPARC patch motion correction."
+   },
+   {
+    "name": "Final Refined Particles with Euler Angles and Shifts",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/03_Refined_Particles/P30_J363_particles/J342/localmotioncorrected",
+    "num_images_or_tilt_series": 128305,
+    "picked_particles_file_pattern": "data/03_Refined_Particles/P30_J363_particles/P30_J363_particles_exported.cs",
+    "picked_particles_directory": "data/03_Refined_Particles/P30_J363_particles/",
+    "micrographs_file_pattern": "data/02_Aligned_Micrographs/motioncorrected/*doseweighted.mrc",
+    "data_format": "MRC",
+    "details": "Final refined particles from cryoSPARC with Euler angles and shifts."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-10722",
+  "arm": "clean",
+  "emdb_res": 2.6,
+  "entry_gb": 84.9,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/10722/data/final_particles.star",
+  "file_size_mb": 114.37,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job002/RawMovies/JX19_100_001_Sep02_13_10_30.mrc",
+  "evidence": "_rlnMicrographName carries a full acquisition timestamp (JX19_100_001_Sep02_13_10_30.mrc, month-day and hh_mm_ss; no year) plus square and shot indices. The file is sorted lexically, not by time (it starts at JX19_100 13:10:30 and ends at JX19_99 13:08:29), so a sort on the timestamp is needed; last _rlnImageName is 274333@, matching the declared 274,333 final polished particles.",
+  "imagesets": [
+   {
+    "name": "Final particle stack of the CNGA1 channel in apo state",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data",
+    "num_images_or_tilt_series": 274333,
+    "picked_particles_file_pattern": "data/final_particles.star",
+    "picked_particles_directory": "data",
+    "micrographs_file_pattern": "",
+    "data_format": "MRCS",
+    "details": "Final particle stack after CTF refinement and polishing in Relion."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-10739",
+  "arm": "realistic",
+  "emdb_res": 4.8,
+  "entry_gb": 14900.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/10739/data/particles/j119-particles-0.84Apix-box512.star",
+  "file_size_mb": 186.4,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job005/Movies/batch-1/FoilHole_10324047_Data_10322804_10322806_20201210_130610_fractions.mrc",
+  "evidence": "_rlnMicrographName holds EPU names with a full YYYYMMDD_HHMMSS stamp (e.g. ..._20201210_130610_fractions.mrc); rows are not in time order (batch-1 13:06 first, batch-2 06:35 at the tail) but can be sorted. The last row is 426066@..., matching the 426,066 'large set'; a 43,698-particle subset (j167 star, not sampled) is also deposited, and raw movies for both batches are present. The large set is a post-classification selection, not every pick.",
+  "imagesets": [
+   {
+    "name": "Unaligned movies of the complex between ALC1 and a PARylated nucleosome - batch 1",
+    "category": "micrographs - multiframe",
+    "directory": "data/batch-1",
+    "num_images_or_tilt_series": 14502,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/batch-1/Images-Disc1/GridSquare_*/Data/FoilHole_*_fractions.tiff",
+    "data_format": "TIFF",
+    "details": "40 gain-corrected frames per movie, collected on Titan Krios with K3 detector in counting mode."
+   },
+   {
+    "name": "Unaligned movies of the complex between ALC1 and a PARylated nucleosome - batch 2",
+    "category": "micrographs - multiframe",
+    "directory": "data/batch-2",
+    "num_images_or_tilt_series": 19496,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/batch-2/Images-Disc1/GridSquare_*/Data/FoilHole_*_fractions.tiff",
+    "data_format": "TIFF",
+    "details": "40 gain-corrected frames per movie, collected on Titan Krios with K3 detector in counting mode."
+   },
+   {
+    "name": "Extracted particles at original pixel size - large set",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data/particles",
+    "num_images_or_tilt_series": 426066,
+    "picked_particles_file_pattern": "data/particles/j119-particles-0.84Apix-box512.star",
+    "picked_particles_directory": "data/particles",
+    "micrographs_file_pattern": "",
+    "data_format": "MRCS",
+    "details": "Large set of particles, homogeneous in composition/stoichiometry but highly heterogeneous in conformation, as assessed by RELION Refine3D."
+   },
+   {
+    "name": "Extracted particles at original pixel size - smaller subset",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data/particles",
+    "num_images_or_tilt_series": 43698,
+    "picked_particles_file_pattern": "data/particles/j167-particles-0.84Apix-box512.star",
+    "picked_particles_directory": "data/particles",
+    "micrographs_file_pattern": "",
+    "data_format": "MRCS",
+    "details": "Smaller subset of particles, homogeneous in composition/stoichiometry but heterogeneous in conformation, as assessed by RELION Refine3D. Conformational heterogeneity was tractable using cryoSPARC 3DVA and cryoDRGN."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-10770",
+  "arm": "unknown",
+  "emdb_res": 3.9,
+  "entry_gb": 48.4,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/10770/data/job202/particles.star",
+  "file_size_mb": 82.61,
+  "software": "relion",
+  "micrograph_name_example": "Micrographs/FoilHole_28895034_Data_28896336_28896337_20181028_1331_aligned_DW.mrc",
+  "evidence": "_rlnMicrographName holds EPU names with YYYYMMDD_HHMM timestamps (20181028_1331 at the head, 20181101_0704 to 0819 at the tail), to minute resolution only. No micrographs or movies are deposited, only per-micrograph extracted stacks; file size over sampled bytes-per-row suggests about 165k rows, consistent with the stated 165212, but whether that is the final set for any of the 9 EMDB maps or a pooled pre-classification set cannot be told from the file.",
+  "imagesets": [
+   {
+    "name": "aligned particle image",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/job202",
+    "num_images_or_tilt_series": 165212,
+    "picked_particles_file_pattern": "data/job202/particles.star",
+    "picked_particles_directory": "data/job202/Micrographs",
+    "micrographs_file_pattern": "data/job202/Micrographs/*.mrcs",
+    "data_format": "MRCS",
+    "details": "The extracted particle image stacks are in the Micrographs folder. And the particle information is summarized in particle.star."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-10810",
+  "arm": "clean",
+  "emdb_res": 3.5,
+  "entry_gb": 3300.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/10810/data/job177/shiny.star",
+  "file_size_mb": 129.9,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job002/Movies/raw4/GridSquare_13220476/Data/FoilHole_13224454_Data_13223477_13223479_20210813_152255_fractions.mrc",
+  "evidence": "_rlnMicrographName holds EPU names with full YYYYMMDD_HHMMSS timestamps (20210813_152255 at the start, 20210814_155100 at the end) across several session folders (raw4 ... raw_yun, different MotionCorr jobs), so a global sort by timestamp is possible. About 227.5k rows estimated from size, matching the 227,534 polished particles used for the final reconstruction; raw TIFF movies are deposited.",
+  "imagesets": [
+   {
+    "name": "Shiny particles used for final model refinement",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data/job177",
+    "num_images_or_tilt_series": 227534,
+    "picked_particles_file_pattern": "data/job177/shiny.star",
+    "picked_particles_directory": "data/job177/Movies/raw*/GridSquare_*/Data/",
+    "micrographs_file_pattern": "data/raw*/GridSquare_*/Data/FoilHole_*",
+    "data_format": "MRCS",
+    "details": "Shiny particles used for last reconstruction"
+   },
+   {
+    "name": "Unaligned multiframes from SARS-CoV-2 Mpro in super-resolution mode",
+    "category": "micrographs - multiframe",
+    "directory": "data/raw2",
+    "num_images_or_tilt_series": 3556,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/raw2/GridSquare_*/Data/FoilHole_*fractions.tiff",
+    "data_format": "TIFF",
+    "details": "Multiframe images collected in super resolution mode"
+   },
+   {
+    "name": "Unaligned multiframes from SARS-CoV-2 Mpro in super-resolution mode",
+    "category": "micrographs - multiframe",
+    "directory": "data/raw3",
+    "num_images_or_tilt_series": 7247,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/raw3/GridSquare_*/Data/FoilHole_*fractions.tiff",
+    "data_format": "TIFF",
+    "details": "Multiframe images collected in super resolution mode"
+   },
+   {
+    "name": "Unaligned multiframes from SARS-CoV-2 Mpro in super-resolution mode",
+    "category": "micrographs - multiframe",
+    "directory": "data/raw4",
+    "num_images_or_tilt_series": 252,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/raw4/GridSquare_*/Data/FoilHole_*fractions.tiff",
+    "data_format": "TIFF",
+    "details": "Multiframe images collected in super resolution mode"
+   },
+   {
+    "name": "Unaligned multiframes from SARS-CoV-2 Mpro in super-resolution mode",
+    "category": "micrographs - multiframe",
+    "directory": "data/raw_yun",
+    "num_images_or_tilt_series": 2715,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/raw_yun/GridSquare_*/Data/FoilHole_*fractions.tiff",
+    "data_format": "TIFF",
+    "details": "Multiframe images collected in super resolution mode"
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-10841",
+  "arm": "realistic",
+  "emdb_res": 4.9,
+  "entry_gb": 1300.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/10841/data/L17all.star",
+  "file_size_mb": 41.2,
+  "software": "relion",
+  "micrograph_name_example": "Micrographs/17mar19a_00003sq_00001hl_00004es-a-DW.mrc",
+  "evidence": "_rlnMicrographName holds Leginon names (session 17mar19a, square/hole/exposure indices sq_hl_es), which give a square-then-hole-then-exposure sequence but no clock time, so order is approximate from names; the 481 raw movies with the same names are deposited for an exact check. Only 454 distinct micrographs seen in the sample (the tail added none); size implies about 124k rows against 123,804 declared, and the stack is described as the input to 3D classification, not a single refined class.",
+  "imagesets": [
+   {
+    "name": "Particle stack file of L17-depleted ribosomal subunits used for 3D classification",
+    "category": "picked particles - single frame - processed",
+    "directory": "data",
+    "num_images_or_tilt_series": 123804,
+    "picked_particles_file_pattern": "data/L17all.star",
+    "picked_particles_directory": "data/L17all.mrcs",
+    "micrographs_file_pattern": "",
+    "data_format": "MRCS",
+    "details": "Final particle stack for the dataset of bL17-limited ribosome assembly intermediates. Fluence is 35 e-/A^2. All information about the particles is provided in the L17all.star file."
+   },
+   {
+    "name": "Movies of L17-depleted ribosomal subunits used for 3D classification",
+    "category": "micrographs - multiframe",
+    "directory": "data/rawdata",
+    "num_images_or_tilt_series": 481,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/rawdata/17mar19a_*.mrc",
+    "data_format": "MRC",
+    "details": ""
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-10873",
+  "arm": "clean",
+  "emdb_res": 2.46,
+  "entry_gb": 362.5,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/10873/data/P10_J358_particles/P10_J358_particles_exported.star",
+  "file_size_mb": 260.01,
+  "software": "cryosparc",
+  "micrograph_name_example": ">J7/motioncorrected/000003311963750684514_FoilHole_22120367_Data_22078625_22078627_20210423_101848_fractions_patch_aligned_doseweighted.mrc",
+  "evidence": "cryoSPARC-exported RELION 3.1 star with _rlnMicrographName carrying EPU timestamps (\u2026_20210422_164253 to \u2026_20210425_110009 in the sample), so particles can be sorted by acquisition time. Rows are ordered by the cryoSPARC uid prefix, not by time, so a sort is needed. Size / ~432 bytes per row gives about 631k rows matching the 631,121 listed; the depositors describe it as a subset of the final helical-refinement particles, and no micrographs are deposited.",
+  "imagesets": [
+   {
+    "name": "Lanreotide nanotube, subset of the final particles",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data/P10_J358_particles/extract",
+    "num_images_or_tilt_series": 631121,
+    "picked_particles_file_pattern": "data/P10_J358_particles/P10_J358_particles_exported.star",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "",
+    "data_format": "MRCS",
+    "details": "This is a subset of the particle stack for the final helical reconstruction of lanreotide nanotube. This subset allows reconstruction to < 2.6 A resolution. The data sign is +1, white particle on dark background. The accompanying star file is exported from the last round of refinement in cryoSPARC v"
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-11211",
+  "arm": "realistic",
+  "emdb_res": 3.0,
+  "entry_gb": 8300.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/11211/data/P1-J40/P1-J40.star",
+  "file_size_mb": 90.1,
+  "software": "relion (star converted from cryoSPARC J40)",
+  "micrograph_name_example": "MotionCorr/job004/Movies/grid-1/FoilHole_22683866_Data_22704166_22704168_20211122_135415_fractions.mrc",
+  "evidence": "P1-J40.star has _rlnMicrographName (and _rlnImageOriginalName) with EPU names carrying date and time, grid-1 20211122_135415 in the first row and grid-2 20211124_085218 in the last row (image 212256@, matching the imageset count). A larger intermediate set (data/job067/job067.star, 739042 particles per the metadata) is also deposited but was not sampled.",
+  "imagesets": [
+   {
+    "name": "Raw movies from grid 1",
+    "category": "micrographs - multiframe",
+    "directory": "data/grid-1",
+    "num_images_or_tilt_series": 13668,
+    "picked_particles_file_pattern": "data/P1-J40/P1-J40.star",
+    "picked_particles_directory": "data/P1-J40",
+    "micrographs_file_pattern": "data/grid-1/Images-Disc1/GridSquare_*/Data/*_fractions.tiff",
+    "data_format": "TIFF",
+    "details": "Movies from grid 1 and final set of particles from both grids."
+   },
+   {
+    "name": "Raw movies from grid 2",
+    "category": "micrographs - multiframe",
+    "directory": "data/grid-2",
+    "num_images_or_tilt_series": 8487,
+    "picked_particles_file_pattern": "data/P1-J40/P1-J40.star",
+    "picked_particles_directory": "data/P1-J40",
+    "micrographs_file_pattern": "data/grid-1/Images-Disc1/GridSquare_*/Data/*_fractions.tiff",
+    "data_format": "TIFF",
+    "details": "Movies from grid 2 and final set of particles from both grids."
+   },
+   {
+    "name": "Final set of particles after refinement in cryoSPARC",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/P1-J40",
+    "num_images_or_tilt_series": 212256,
+    "picked_particles_file_pattern": "data/P1-J40/P1-J40.star",
+    "picked_particles_directory": "data/P1-J40",
+    "micrographs_file_pattern": "data/grid-*/Images-Disc1/GridSquare_*/Data/*_fractions.tiff",
+    "data_format": "MRCS",
+    "details": "Final set of particles that produced the map in EMD-15777 after refinement in cryoSPARC."
+   },
+   {
+    "name": "Intermediate set of particles after classification in RELION, before 3DVA clustering in cryoSPARC",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/job067",
+    "num_images_or_tilt_series": 739042,
+    "picked_particles_file_pattern": "data/job067/job067.star",
+    "picked_particles_directory": "data/job067",
+    "micrographs_file_pattern": "data/grid-*/Images-Disc1/GridSquare_*/Data/*_fractions.tiff",
+    "data_format": "MRCS",
+    "details": "Intermediate set of particles obtained after classification in RELION. This was the input of cryoSPARC 3DVA and clustering."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-11278",
+  "arm": "clean",
+  "emdb_res": 3.0,
+  "entry_gb": 7400.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/11278/data/final_segments/final_segments.star",
+  "file_size_mb": 111,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job004/Movies/FoilHole_24927926_Data_24929476_24929478_20210125_125518_fractions.mrc",
+  "evidence": "_rlnMicrographName carries EPU names with date and time (first 20210125_125518, last row 20210127_114202), and the file already runs roughly in time order. Last row is 215020@final_segments/final_segments.mrcs, matching the 215,020 declared helical segments used for the final reconstruction; raw movies and motion-corrected micrographs are deposited.",
+  "imagesets": [
+   {
+    "name": "Unaligned movie frames of uperin 3.5 filaments",
+    "category": "micrographs - multiframe",
+    "directory": "data/Movies",
+    "num_images_or_tilt_series": 11857,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "",
+    "data_format": "TIFF",
+    "details": "Aligned micrographs and picked particles are available in folders MotionCorr and final_segments, respectively."
+   },
+   {
+    "name": "Motion-corrected micrographs of uperin 3.5 filaments",
+    "category": "micrographs - single frame",
+    "directory": "data/MotionCorr/job004/Movies",
+    "num_images_or_tilt_series": 11857,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Raw movies and picked particles are available in folders Movies and final_segments, respectively."
+   },
+   {
+    "name": "Picked particles (helical segments) used for final reconstruction of uperin 3.5 filament",
+    "category": "picked particles - single frame - unprocessed",
+    "directory": "data/final_segments",
+    "num_images_or_tilt_series": 215020,
+    "picked_particles_file_pattern": "data/final_segments/final_segments.star",
+    "picked_particles_directory": "data/final_segments",
+    "micrographs_file_pattern": "data/MotionCorr/job004/Movies/*.mrc",
+    "data_format": "MRCS",
+    "details": "Raw movies and aligned micrographs are available in folders Movies and MotionCorr, respectively."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-11410",
+  "arm": "clean",
+  "emdb_res": 3.2,
+  "entry_gb": 6800.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/11410/data/Export/particles_007029.star",
+  "file_size_mb": 30.58,
+  "software": "other (Scipion export in RELION 3.1 star format)",
+  "micrograph_name_example": "180617_aqp2_00002.mrcs",
+  "evidence": "_rlnMicrographName is a session date plus running index (180617_aqp2_00002.mrcs at the start through 180816_aqp2_... to 180830_aqp2_01088.mrcs at the end), and the file is already in that order; _rlnOriginalParticleName also carries a global micrograph index (mic_000002 to mic_002880). Last _rlnImageName is 100075@, matching the declared 100,075 final-reconstruction particles; aligned micrographs and multiframe stacks are deposited.",
+  "imagesets": [
+   {
+    "name": "Aligned micrographs of Aqp2 from Trypanosoma brucei with glycerol (MotionCorr2 output)",
+    "category": "micrographs - single frame",
+    "directory": "data",
+    "num_images_or_tilt_series": 2882,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/*_aqp2_*_aligned_mic_DW.mrc",
+    "data_format": "MRC",
+    "details": "Aligned (all frames) and dose-weighted micrographs from MotionCorr2."
+   },
+   {
+    "name": "Particle set of the final 3D reconstruction of Aqp2 + glycerol from Trypanosoma brucei",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/Export",
+    "num_images_or_tilt_series": 100075,
+    "picked_particles_file_pattern": "data/Export/particles_007029.star",
+    "picked_particles_directory": "data/Export/Particles",
+    "micrographs_file_pattern": "",
+    "data_format": "MRCS",
+    "details": "Particles from final 3D reconstruction."
+   },
+   {
+    "name": "Aligned micrographs of Aqp2 from Trypanosoma brucei with glycerol (MotionCorr2 output)",
+    "category": "micrographs - multiframe",
+    "directory": "data",
+    "num_images_or_tilt_series": 2881,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/*.mrcs",
+    "data_format": "MRCS",
+    "details": ""
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-11411",
+  "arm": "clean",
+  "emdb_res": 3.2,
+  "entry_gb": 8700.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/11411/data/Export/particles_007643.star",
+  "file_size_mb": 44.4,
+  "software": "other (Scipion export, RELION-format star)",
+  "micrograph_name_example": "GridSquare_7401862_Data_FoilHole_7412399_Data_7404768_7404769_20190209_0318-134582.mrc",
+  "evidence": "_rlnMicrographName holds EPU names with date, HHMM and a running acquisition number (20190209_0318-134582 at the start, 20190211_0301-137613 at the end), and the sampled rows are already in that order. The last row is 126551@Particles/particles.mrcs, matching the 126,551-particle final-reconstruction set; raw movies and aligned micrographs are deposited.",
+  "imagesets": [
+   {
+    "name": "Aligned dose-weighted micrographs of Aqp2 + melarsoprol from Trypanosoma brucei (MotionCorr2 output)",
+    "category": "micrographs - single frame",
+    "directory": "data",
+    "num_images_or_tilt_series": 4087,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/*_aligned_mic_DW.mrc",
+    "data_format": "MRC",
+    "details": "Aligned (all frames) and dose-weighted micrographs from MotionCorr2"
+   },
+   {
+    "name": "Particle set of the final 3D reconstruction of Aqp2 + melarsoprol from Trypanosoma brucei",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/Export",
+    "num_images_or_tilt_series": 126551,
+    "picked_particles_file_pattern": "data/Export/particles_007643.star",
+    "picked_particles_directory": "data/Export/Particles",
+    "micrographs_file_pattern": "",
+    "data_format": "MRCS",
+    "details": "Particles that yielded the final 3D reconstruction of Aqp2 + melarsoprol."
+   },
+   {
+    "name": "Raw movies of Aqp2 + melarsoprol from Trypanosoma brucei",
+    "category": "micrographs - multiframe",
+    "directory": "data/Export/Images-Disc1",
+    "num_images_or_tilt_series": 4087,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/Export/Images-Disc1/GridSquare_*/Data/*.mrc",
+    "data_format": "MRC",
+    "details": ""
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-11412",
+  "arm": "clean",
+  "emdb_res": 3.7,
+  "entry_gb": 7000.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/11412/data/Export/particles_004558.star",
+  "file_size_mb": 28.86,
+  "software": "relion",
+  "micrograph_name_example": "FoilHole_8070522_Data_8071469_8071470_20181009_1131-58434.mrc",
+  "evidence": "_rlnMicrographName holds EPU names with a YYYYMMDD_HHMM timestamp and a running suffix (20181009_1131-58434 at the head, 20181011_0754-60968 at the tail). The star is RELION-format (it has _rlnImageId and _rlnOriginalParticleName, so possibly an export from another package); last row is image 083845 of Particles/particles.mrcs, matching the 83845 final-reconstruction particles, and both movies and aligned micrographs are deposited.",
+  "imagesets": [
+   {
+    "name": "Aligned dose-weighted micrographs of Aqp2 + pentamidine from Trypanosoma brucei (MotionCorr2 output)",
+    "category": "micrographs - single frame",
+    "directory": "data",
+    "num_images_or_tilt_series": 3263,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/*_aligned_mic_DW.mrc",
+    "data_format": "MRC",
+    "details": "Aligned (all frames) and dose-weighted micrographs from MotionCorr2"
+   },
+   {
+    "name": "Particle set of the final 3D reconstruction of Aqp2 + pentamidine from Trypanosoma brucei",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/Export",
+    "num_images_or_tilt_series": 83845,
+    "picked_particles_file_pattern": "data/Export/particles_004558.star",
+    "picked_particles_directory": "data/Export/Particles",
+    "micrographs_file_pattern": "",
+    "data_format": "MRCS",
+    "details": "Particles that yielded the final 3D reconstruction of Aqp2 + pentamidine."
+   },
+   {
+    "name": "Unaligned multiframe movies of Aqp2 + pentamidine from Trypanosoma brucei",
+    "category": "micrographs - multiframe",
+    "directory": "data/Export",
+    "num_images_or_tilt_series": 3262,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/Export/FoilHole_*.mrc",
+    "data_format": "MRC",
+    "details": ""
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-11526",
+  "arm": "realistic",
+  "emdb_res": 2.8,
+  "entry_gb": 320.1,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/11526/data/EMPIAR_job028/Particles_star_file/particles.star",
+  "file_size_mb": 223.45,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job002/Micrographs/deltaKsgAimmature30S_plusKsgA_07630.mrc",
+  "evidence": "_rlnMicrographName carries a 5-digit running index (\u2026_07630 at the start, \u2026_08049 at 3 MB, \u2026_07579 at the end), so the file is not in index order but can be sorted by it; there is no timestamp, so this assumes the index is the acquisition counter. The star has only extraction and CTF columns (no angles, no random subset) and about 588k rows by size, matching 588,015: this is the Extract job028 set, not a final refined subset; no micrographs or movies are deposited.",
+  "imagesets": [
+   {
+    "name": "Particle stacks of \u2206KsgA 30S plus KsgA sample (small dataset)",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data/EMPIAR_job028",
+    "num_images_or_tilt_series": 588015,
+    "picked_particles_file_pattern": "data/EMPIAR_job028/Particles_star_file/particles.star",
+    "picked_particles_directory": "data/EMPIAR_job028/Particles_star_file",
+    "micrographs_file_pattern": "data/EMPIAR_job028/Particle_stacks_1/deltaKsgAimmature30S_plusKsgA_*.mrcs",
+    "data_format": "MRCS",
+    "details": ""
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-11528",
+  "arm": "realistic",
+  "emdb_res": 2.8,
+  "entry_gb": 991.2,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/11528/data/EMPIAR_Extract_job026/Particles_star_file/particles.star",
+  "file_size_mb": 587.1,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job002/Micrographs/KsgA_01189_2-2.mrc",
+  "evidence": "_rlnMicrographName carries a 5-digit running index plus a multi-shot position suffix (KsgA_01189_2-2 in the head, KsgA_26004_2-1 to KsgA_26047_4-4 in the tail) but no timestamp; the head of the file is not in index order, the tail is. That the index is acquisition order is inferred from the naming, with no raw micrographs deposited to confirm. The star is a raw Extract job with no alignment columns, and its size implies about 1.82M rows, matching the 1,821,263 declared, so this is the full extracted set.",
+  "imagesets": [
+   {
+    "name": "Particle stacks of \u2206KsgA 30S plus KsgA sample (large dataset)",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data/EMPIAR_Extract_job026",
+    "num_images_or_tilt_series": 1821263,
+    "picked_particles_file_pattern": "data/EMPIAR_Extract_job026/Particles_star_file/particles.star",
+    "picked_particles_directory": "data/EMPIAR_Extract_job026/Particles_star_file",
+    "micrographs_file_pattern": "data/EMPIAR_Extract_job026/Particle_stacks_1/KsgA_*.mrcs",
+    "data_format": "MRCS",
+    "details": ""
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-11529",
+  "arm": "realistic",
+  "emdb_res": 3.3,
+  "entry_gb": 422.2,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/11529/data/EMPAIR_Extract_job030/Particles_star/particles.star",
+  "file_size_mb": 221.98,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job003/Micrographs/30S_Cont_Jingyu_00000.mrc",
+  "evidence": "_rlnMicrographName carries a zero-padded running index with no timestamp, 30S_Cont_Jingyu_00000.mrc at the top through 30S_Cont_Jingyu_06287.mrc at the end, and the file is sorted by it (gaps such as 00003-00004 are skipped micrographs). It looks like a SerialEM-style running index, though the file alone cannot prove the index equals collection order. This is a RELION Extract job output with autopick figure of merit and no angles or random subset, about 776k rows by size versus 775,859 listed, so it is the extracted picked set rather than a final refined set; no micrographs are deposited.",
+  "imagesets": [
+   {
+    "name": "Particle stacks of \u2206KsgA immature 30S sample",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data/EMPAIR_Extract_job030",
+    "num_images_or_tilt_series": 775859,
+    "picked_particles_file_pattern": "data/EMPAIR_Extract_job030/Particles_star/particles.star",
+    "picked_particles_directory": "data/EMPAIR_Extract_job030/Particles_star",
+    "micrographs_file_pattern": "data/EMPAIR_Extract_job030/Particle_stacks_1/30S_Cont_Jingyu_*.mrcs",
+    "data_format": "MRCS",
+    "details": ""
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-11618",
+  "arm": "clean",
+  "emdb_res": 4.1,
+  "entry_gb": 1200.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/11618/data/particles/J43_particles.star",
+  "file_size_mb": 23.6,
+  "software": "cryosparc (exported as RELION star)",
+  "micrograph_name_example": "J2/motioncorrected/000000052564055767911_FoilHole_15403349_Data_15401264_15401266_20211015_152331_Fractions_patch_aligned_doseweighted.mrcs",
+  "evidence": "_rlnMicrographName holds cryoSPARC-uid-prefixed EPU names with date and time (20211015_152331 through 20211019_071411 seen). The file is sorted by the random cryoSPARC uid prefix, not by time, so particles must be re-sorted on the embedded timestamp; last row is 068401@, matching the 68401-particle final stack.",
+  "imagesets": [
+   {
+    "name": "Unaligned movies",
+    "category": "micrographs - multiframe",
+    "directory": "data/movies",
+    "num_images_or_tilt_series": 1537,
+    "picked_particles_file_pattern": "data/particles/J43_particles.star",
+    "picked_particles_directory": "data/particles",
+    "micrographs_file_pattern": "data/movies/GridSquare_*/Data/*_Fractions.tif",
+    "data_format": "TIFF",
+    "details": "The pixel size of 0.9783 A/pix in the tiff header is wrong, the correct one is 0.952 as indicated in the deposition metadata. This discrepancy comes from the fact that this dataset was collected during commissioning of the microscope, before the pixel size at this magnification was calibrated.\n\nThe "
+   },
+   {
+    "name": "Extracted particles",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/particles",
+    "num_images_or_tilt_series": 68401,
+    "picked_particles_file_pattern": "data/particles/J43_particles.star",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "",
+    "data_format": "MRCS",
+    "details": "Particle stack extracted from motion-corrected micrographs. Running ab initio reconstruction and 3D refinement on them should reproduce the reconstruction deposited as EMD-17944."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-11665",
+  "arm": "clean",
+  "emdb_res": 3.01,
+  "entry_gb": 207.2,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/11665/data/J503_csparc2star-particles.star",
+  "file_size_mb": 246.2,
+  "software": "cryosparc (exported to RELION star via csparc2star)",
+  "micrograph_name_example": "S1/motioncorrected/FoilHole_8872758_Data_7813020_7813022_20220409_122333_EER_patch_aligned_doseweighted.mrc",
+  "evidence": "_rlnMicrographName and _rlnImageName both carry EPU names with date and time (first 20220409_122333, last row 20220410_195413), and rows run in time order in the sample. File size over the sampled bytes per row gives about 709k rows, consistent with the 708,609 declared for the last global refinement; only per-micrograph particle stacks are deposited, no micrographs.",
+  "imagesets": [
+   {
+    "name": "Aligned particles images of the flexible HER2-Trastuzumab-Pertuzumab ternary complex",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data/extract",
+    "num_images_or_tilt_series": 708609,
+    "picked_particles_file_pattern": "data/J503_csparc2star-particles.star",
+    "picked_particles_directory": "data/extract",
+    "micrographs_file_pattern": "",
+    "data_format": "MRCS",
+    "details": "This the particle stack for the global reconstruction of the flexible HER2-Trastuzumab-Pertuzumab ternary complex. It allows reconstruction to an overall resolution < 3.3 A. The data sign is +1, white particle on dark background. The accompanying star file is exported from the last round of global r"
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-11681",
+  "arm": "clean",
+  "emdb_res": 3.1,
+  "entry_gb": 5900.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/11681/data/classes/c0_particles.star",
+  "file_size_mb": 13.66,
+  "software": "cryosparc (exported to RELION star)",
+  "micrograph_name_example": "000021@../particles/006858553482624098976_stack_00001_X+0Y-1-2_patch_aligned_doseweighted_particles.mrc",
+  "evidence": "There is no _rlnMicrographName column (14 columns, no coordinates), but _rlnImageName points at per-micrograph particle stacks whose names embed the SerialEM movie name with a running index (stack_00001_X+0Y-1-2 in the first rows, stack_13847_X-1Y+1-4 in the last), matching the deposited data/movies/stack_*.tif, so order is recoverable by parsing that index. Only c0_particles.star of ten class files (c0 to c9, 11 to 13 MB each) was sampled, about 63k rows estimated in c0; the first tail request returned 403 and succeeded on retry.",
+  "imagesets": [
+   {
+    "name": "Unaligned multi-frame micrographs of Swc5/nucleosome complex",
+    "category": "micrographs - multiframe",
+    "directory": "data/movies",
+    "num_images_or_tilt_series": 13855,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "data/particles",
+    "micrographs_file_pattern": "data/movies/stack_*.tif",
+    "data_format": "TIFF",
+    "details": "Voltage 300 keV, Cs 2.7 mm, total dose 50 e-/\u00c5^2, super-resolution pixel size 0.394 \u00c5/px. The TIFF movies are not gain-corrected, the gain-reference image for the dataset is SuperRef_stack_00000_X+0Y-1-1.dm4 and gain.mrc."
+   },
+   {
+    "name": "High-resolution particles obtained after filtering with random-phase 3D classification",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data/particles",
+    "num_images_or_tilt_series": 974026,
+    "picked_particles_file_pattern": "data/classes/*_particles.star",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Selected particles obtained after multiple rounds of heterogenous refinement against a low-pass filtered reconstruction. Particles were extracted from motion-corrected micrographs that were f-cropped by factor of 1/2. Extraction box size 324 px Fourier cropped to 216 px. These were used for final 3D"
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-11767",
+  "arm": "realistic",
+  "emdb_res": 3.37,
+  "entry_gb": 10800.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/11767/data/20230109shiny.star",
+  "file_size_mb": 32.4,
+  "software": "relion",
+  "micrograph_name_example": "/mnt/campbell-data/jhollis/aEb7/cryo/23feb24b/relion/MotionCorr/job999/Movies/20230109_jhollis_aeb7ec12_chaps_jh52-3_171-11_0001.mrc",
+  "evidence": "Three polished star files, one per session (20230109shiny.star 32.4 MB, 20230124shiny.star 22.9 MB, 20230224shiny.star 138.4 MB; head and tail of the first, first 0.5 MB of the other two sampled). All have _rlnMicrographName with SerialEM names: session date, a navigator item label (171-11, 184-1, ...) and a 4-digit index that restarts per item, so order is session date then item then index, approximate and with no clock time; raw TIFF movies are deposited for exact times. Sizes imply about 486k rows in total against 487,193 declared, while the imageset text speaks of 188,443 particles in the final reconstruction, so the stars appear to hold more than the final set.",
+  "imagesets": [
+   {
+    "name": "Unaligned multi-frame movies of integrin aEb7 bound to E-cadherin EC12",
+    "category": "micrographs - multiframe",
+    "directory": "data",
+    "num_images_or_tilt_series": 11089,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/*.tif",
+    "data_format": "TIFF",
+    "details": "\u03b1E\u03b27 integrin bound to E-cadherin EC12: 11089 unaligned uncorrected movies collected in three different datasets (4589 + 2699 + 3801) were recorded automatically using SerialEM on a K3 camera in super-resolution mode on a Glacios microscope operated at 200 kV (Cs=2.7).  The movies contain 100 frames"
+   },
+   {
+    "name": "Dose-weighted aligned micrographs of integrin aEb7 bound to E-cadherin EC12",
+    "category": "micrographs - single frame",
+    "directory": "data",
+    "num_images_or_tilt_series": 11089,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/*.mrc",
+    "data_format": "MRC",
+    "details": "\u03b1E\u03b27 integrin bound to E-cadherin EC12: 11089 unaligned uncorrected movies collected in three different datasets (4589 + 2699 + 3801) were recorded automatically using SerialEM on a K3 camera in super-resolution mode on a Glacios microscope operated at 200 kV (Cs=2.7). The total dose per micrograph "
+   },
+   {
+    "name": "Dose-weighted aligned particle stacks of integrin aEb7 bound to E-cadherin EC12",
+    "category": "picked particles - single frame - processed",
+    "directory": "data",
+    "num_images_or_tilt_series": 487193,
+    "picked_particles_file_pattern": "data/*.star",
+    "picked_particles_directory": "data/",
+    "micrographs_file_pattern": "data/*.mrcs",
+    "data_format": "MRCS",
+    "details": "Stacks of 188443 particles selected after sequential 2D and 3D classification contributing to final reconstruction of \u03b14\u03b27 integrin bound to MadCAM-1. Unaligned uncorrected movies were recorded automatically using SerialEM on a K3 camera in super-resolution mode on a Glacios microscope operated at 2"
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-12036",
+  "arm": "clean",
+  "emdb_res": 2.4,
+  "entry_gb": 6600.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/12036/data/ALYREF-EJC/particle_stack/J66_passthrough_particles.cs",
+  "file_size_mb": 618.13,
+  "software": "cryosparc",
+  "micrograph_name_example": "S1/motioncorrected/FoilHole_16414060_Data_16414776_16414778_20220616_081805_EER_patch_aligned_doseweighted.mrc",
+  "evidence": "The .cs decoded cleanly (414-byte records, header size matches the file exactly) and has location/micrograph_path with EPU timestamps, from \u2026_20220616_081805 at the head to \u2026_20220617_085747 at the tail, plus location/micrograph_uid and center fractions. It is a passthrough file, so it has no blob/path; the link to the restacked particle images needs the main J66 particles .cs joined on uid. The header shape is 1,565,602 records against 1,564,602 listed (1,000 apart), described as final particles; raw EER movies (7,941) are deposited.",
+  "imagesets": [
+   {
+    "name": "Unaligned multi-frame micrographs of the ALYREF-EJX hexamer in EER format",
+    "category": "micrographs - multiframe",
+    "directory": "data/ALYREF-EJC/frames",
+    "num_images_or_tilt_series": 7941,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/ALYREF-EJC/frames/*.eer",
+    "data_format": "EER",
+    "details": "Raw EER files from Falcon 4 detector, acquired with EPU and a total dose of 40 e-/\u00c52"
+   },
+   {
+    "name": "Motion-corrected and dose-weighted micrographs",
+    "category": "micrographs - single frame",
+    "directory": "data/ALYREF-EJC/doseweighted_completed",
+    "num_images_or_tilt_series": 7941,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/ALYREF-EJC/doseweighted_completed/*doseweighted.mrc",
+    "data_format": "MRC",
+    "details": "Motion-corrected and dose-weighted micrographs"
+   },
+   {
+    "name": "Motion-corrected micrographs",
+    "category": "micrographs - single frame",
+    "directory": "data/ALYREF-EJC/patch_aligned_completed",
+    "num_images_or_tilt_series": 7941,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/ALYREF-EJC/patch_aligned_completed/*aligned.mrc",
+    "data_format": "MRC",
+    "details": "Motion-corrected micrographs without dose-weighting, used for CTF estimation"
+   },
+   {
+    "name": "Final particles used for reconstruction",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data/ALYREF-EJC/particle_stack/restack",
+    "num_images_or_tilt_series": 1564602,
+    "picked_particles_file_pattern": "data/ALYREF-EJC/particle_stack/J66_passthrough_particles.cs",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/ALYREF-EJC/particle_stack/restack/*mrc",
+    "data_format": "MRC",
+    "details": "Final particles used for reconstrution"
+   },
+   {
+    "name": "CryoSPARC job of the final 3D reconstruction",
+    "category": "reconstructed volumes",
+    "directory": "data/ALYREF-EJC/reconstruction_job",
+    "num_images_or_tilt_series": 1564602,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "CryoSPARC job of the final 3D reconstruction"
+   },
+   {
+    "name": "Gainref file for motion correction of compressed movies",
+    "category": "micrographs - single frame",
+    "directory": "data/ALYREF-EJC/gainref",
+    "num_images_or_tilt_series": 1,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/ALYREF-EJC/gainref/gainref/20220315_162118_EER_GainReference.gain",
+    "data_format": "MRC",
+    "details": "Gainref file for motion correction"
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-12093",
+  "arm": "unknown",
+  "emdb_res": 2.95,
+  "entry_gb": 19300.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/12093/data/J391_particle_sets/J391_split_0/J391_split_0_exported.cs",
+  "file_size_mb": 493.5,
+  "software": "cryosparc",
+  "micrograph_name_example": "J390/extract/009921210037051607835_FoilHole_25593210_Data_25532023_25532025_20230826_000937_fractions_patch_aligned_doseweighted_particles.mrc",
+  "evidence": "The Pfr .cs (header shape 1103315, equal to the imageset count) has no location/micrograph_path field, but blob/path is a per-micrograph extract stack whose name carries the EPU date and time (20230826_000937 at the start, 20230825_195147 at the end, so not time-sorted). Only the J391 Pfr file was sampled; the J394 Pr file (path ends in J392/restack, so its blob/path may be restacked batches without micrograph names) was not checked.",
+  "imagesets": [
+   {
+    "name": "Raw micrographs of PaBphP in its Pfr state",
+    "category": "micrographs - multiframe",
+    "directory": "data/cem_00535_00063",
+    "num_images_or_tilt_series": 15496,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/cem_00535_00063/k3_frames_a/Images-Disc1/GridSquare_*/Data/FoilHole_*_Data_*_*_*_*_fractions.tiff",
+    "data_format": "TIFF",
+    "details": ""
+   },
+   {
+    "name": "Raw micrographs of PaBphP in its Pr state, dataset 1",
+    "category": "micrographs - multiframe",
+    "directory": "data/cem00535_00044",
+    "num_images_or_tilt_series": 13501,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/cem00535_00044/k3_frames_b/Images-Disc1/GridSquare_*/Data/FoilHole_*_Data_*_*_*_*_fractions.tiff",
+    "data_format": "TIFF",
+    "details": ""
+   },
+   {
+    "name": "Raw micrographs of PaBphP in its Pr state, dataset 2",
+    "category": "micrographs - multiframe",
+    "directory": "data/cem00438_00002",
+    "num_images_or_tilt_series": 16835,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/cem00438_00002/k3_frames_a/Images-Disc1/GridSquare_*/Data/FoilHole_*_Data_*_*_*_*_fractions.tiff",
+    "data_format": "TIFF",
+    "details": ""
+   },
+   {
+    "name": "Aligned particle images of PaBphP in its Pfr state",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/J391_particle_sets",
+    "num_images_or_tilt_series": 1103315,
+    "picked_particles_file_pattern": "data/J391_particle_sets/J391_split_0/J391_split_0_exported.cs",
+    "picked_particles_directory": "data/J391_particle_sets/J391_split_0/J390/extract",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": ""
+   },
+   {
+    "name": "Aligned particle images of PaBphP in its Pr state",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/J394_particle_sets",
+    "num_images_or_tilt_series": 889461,
+    "picked_particles_file_pattern": "data/J394_particle_sets/J394_split_0/J394_split_0_exported.cs",
+    "picked_particles_directory": "data/J394_particle_sets/J394_split_0/J392/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": ""
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-12443",
+  "arm": "clean",
+  "emdb_res": 2.65,
+  "entry_gb": 3400.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/12443/data/TRPM8_EMD-15982/EMD-15982_particlestack.star",
+  "file_size_mb": 48.7,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job004/Movies/apo/FoilHole_30991853_Data_30994116_30994118_20211130_183711_fractions.mrc",
+  "evidence": "_rlnMicrographName holds EPU names with full timestamps (FoilHole_..._20211130_183711_fractions.mrc in the first rows, ..._20211201_160811 in the last), and _rlnImageOriginalName repeats them. Last _rlnImageName is 110176@, matching the declared 110,176 consensus particles; only the EMD-15982 star was sampled, not the EMD-15983 one, and the first head request returned 403 and succeeded on retry.",
+  "imagesets": [
+   {
+    "name": "Unaligned multi-frame movies of human apo TRPM8 channel in a closed state",
+    "category": "micrographs - multiframe",
+    "directory": "data/Movies",
+    "num_images_or_tilt_series": 7918,
+    "picked_particles_file_pattern": "data/TRPM8_EMD-15982/EMD-15982_particlestack.star",
+    "picked_particles_directory": "data/TRPM8_EMD-15982",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "TIFF",
+    "details": "Gain-corrected, unaligned multi-frame movies collected with Krios G3i microscope + K3 detector (superresolution mode, binned 2x with EPU). Voltage: 300 kV; spherical aberration: 2.7; dose per frame: 1 e/A^2 (total dose: 41.42 e/A^2 fractionated over 40 frames). Defocus range (nominal): -2.7, -2.4, -"
+   },
+   {
+    "name": "Aligned particles of human apo TRPM8 channel in a closed state (consensus map)",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/TRPM8_EMD-15982",
+    "num_images_or_tilt_series": 110176,
+    "picked_particles_file_pattern": "data/TRPM8_EMD-15982/EMD-15982_particlestack.star",
+    "picked_particles_directory": "data/TRPM8_EMD-15982",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "MRCS",
+    "details": "Aligned particles with corresponding Relion-3 STAR file for the consensus TRPM8 reconstruction. Coordinates correspond to micrographs binned 2x during Motion correction."
+   },
+   {
+    "name": "Aligned particles of human apo TRPM8 channel in a closed state (focused pre-MHR + MHR1/2 map)",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/TRPM8_EMD-15983",
+    "num_images_or_tilt_series": 212851,
+    "picked_particles_file_pattern": "data/TRPM8_EMD-15983/EMD-15983_particlestack.star",
+    "picked_particles_directory": "data/TRPM8_EMD-15983",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "MRCS",
+    "details": "Aligned particles with corresponding Relion-3 STAR file for the focused TRPM8 reconstruction (pre-MHR + MHR1/2 map). Particles were signal-subtracted; coordinates correspond to micrographs binned 2x during Motion correction."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-12444",
+  "arm": "clean",
+  "emdb_res": 2.68,
+  "entry_gb": 3700.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/12444/data/TnsB_EMD-13439/EMD-13439_particlestack.star",
+  "file_size_mb": 323.1,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job002/Movies/210419/FoilHole_19021572_Data_19020703_19020705_20210419_183326_fractions.mrc",
+  "evidence": "_rlnMicrographName holds EPU names with YYYYMMDD_HHMMSS (20210419_183326 near the start, 20210420_040910 at the tail); rows are grouped by optics group and not strictly time-sorted (18:33, 18:27, 18:10 in the first three micrographs). Sampled the EMD-13439 star only (signal-subtracted particles, 901,496 per the imageset, i.e. twice the 450,748 in the EMD-13440 helical star, which was not sampled); raw movies are deposited.",
+  "imagesets": [
+   {
+    "name": "Unaligned multi-frame movies of E. coli TnsB in complex with right end fragment of Tn7 transposon",
+    "category": "micrographs - multiframe",
+    "directory": "data/Movies",
+    "num_images_or_tilt_series": 6692,
+    "picked_particles_file_pattern": "data/TnsB_EMD-13440/EMD-13440_particlestack.star",
+    "picked_particles_directory": "data/TnsB_EMD-13440",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "TIFF",
+    "details": "Gain-corrected, unaligned multi-frame movies collected with Krios G3i microscope + K3 detector (superresolution mode, binned 2x with EPU). Voltage: 300 kV; spherical aberration: 2.7; dose per frame: 1 e/A^2 (total dose: 40.16 e/A^2 fractionated over 40 frames). Defocus range (nominal): -2.0, -1.7, -"
+   },
+   {
+    "name": "Aligned particles of E. coli TnsB in complex with right end fragment of Tn7 transposon (helical reconstruction)",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/TnsB_EMD-13440",
+    "num_images_or_tilt_series": 450748,
+    "picked_particles_file_pattern": "data/TnsB_EMD-13440/EMD-13440_particlestack.star",
+    "picked_particles_directory": "data/TnsB_EMD-13440",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "MRCS",
+    "details": "Aligned particles with corresponding Relion-3 STAR file for helical reconstruction. Coordinates correspond to micrographs binned 2x during Motion correction."
+   },
+   {
+    "name": "Aligned particles of E. coli TnsB in complex with right end fragment of Tn7 transposon (single particle reconstruction)",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/TnsB_EMD-13439",
+    "num_images_or_tilt_series": 901496,
+    "picked_particles_file_pattern": "data/TnsB_EMD-13439/EMD-13439_particlestack.star",
+    "picked_particles_directory": "data/TnsB_EMD-13439",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "MRCS",
+    "details": "Aligned particles with corresponding Relion-3 STAR file for single particle reconstruction. Particles were signal-subtracted; coordinates correspond to micrographs binned 2x during Motion correction."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-12510",
+  "arm": "realistic",
+  "emdb_res": 3.3,
+  "entry_gb": 3000.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/12510/data/AllPolishedParticles.star",
+  "file_size_mb": 87.17,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job002/Frames/22Nov29_KHDK_AD_188_0001_X-5Y-5-1.mrc",
+  "evidence": "_rlnMicrographName holds SerialEM names with a session date, a group number and a running shot index plus multishot position (22Nov29_KHDK_AD_188_0001_X-5Y-5-1, _0002_X-5Y-5-2 ... at the head, 22Nov29_KHDK_AD_251_0241_X+5Y+5-1 at the tail), so (group, index) gives a sequence; that the group number 188..251 increases with collection time is my assumption, there is no clock time in the name. This file is the full polished stack (stated 220,293 particles; size over bytes-per-row agrees) and the two final conformation subsets (43907 and 46893, restacked from cryoSPARC) are deposited separately and were not sampled.",
+  "imagesets": [
+   {
+    "name": "Unaligned tif movies for LRRC8A(BRIL):D",
+    "category": "micrographs - multiframe",
+    "directory": "data/Frames",
+    "num_images_or_tilt_series": 9730,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "",
+    "data_format": "TIFF",
+    "details": "Gain reference in .mrc form is included in the folder with the movies (data/Frames/). In RELION, the gain must be flipped upside down (1)."
+   },
+   {
+    "name": "Complete polished particles stack for LRRC8A(BRIL):D",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data/PolishedParticles",
+    "num_images_or_tilt_series": 8105,
+    "picked_particles_file_pattern": "data/AllPolishedParticles.star",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "",
+    "data_format": "MRCS",
+    "details": "Contains all polished particles (220,293) as 8,105 .mrcs files. The particle information is in the main data folder in RELION .star format (data/AllPolishedParticles.star). The particles can also be imported into cryoSPARC for processing. Note that this is the full polished particles stack, which wa"
+   },
+   {
+    "name": "Particles stack for LRRC8A(BRIL):D conformation 1",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data/Conformation1Particles",
+    "num_images_or_tilt_series": 43907,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Final particles stack for LRRC8A(BRIL):D conformation 1, restacked from cryoSPARC."
+   },
+   {
+    "name": "Particles stack for LRRC8A(BRIL):D conformation 2",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data/Conformation2Particles",
+    "num_images_or_tilt_series": 46893,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Final particles stack for LRRC8A(BRIL):D conformation 2, restacked from cryoSPARC."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-12706",
+  "arm": "clean",
+  "emdb_res": 2.9,
+  "entry_gb": 855.3,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/12706/data/raia_particles/J423_particles_exported.cs",
+  "file_size_mb": 212.1,
+  "software": "cryosparc",
+  "micrograph_name_example": ">S6/motioncorrected/FoilHole_26198005_Data_26194803_26194805_20240425_194328_fractions_patch_aligned_doseweighted.mrc",
+  "evidence": "The .cs header (shape 318464, 666-byte records) has location/micrograph_path with EPU names carrying YYYYMMDD_HHMMSS (20240425_194328 in the first records, 20240426_140927 in the last), decoded with stdlib; blob/path is only restacked batches (J423/restack/batch_31_restacked.mrc) and carries no time. 318,464 records equals the stated final C1 reconstruction set; deposited micrographs are dose-weighted averages, not movies.",
+  "imagesets": [
+   {
+    "name": "Aligned and dose-weight averaged micrographs of raiA RNA.",
+    "category": "micrographs - single frame",
+    "directory": "data/raia_particles",
+    "num_images_or_tilt_series": 8355,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/raia_particles/S6/motioncorrected/*doseweighted.mrc",
+    "data_format": "MRC",
+    "details": "The micrographs are the dose-weighted average by patch motion correction in cryosparc."
+   },
+   {
+    "name": "Particle images of raiA RNA.",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/raia_particles",
+    "num_images_or_tilt_series": 318464,
+    "picked_particles_file_pattern": "data/raia_particles/J423_particles_exported.cs",
+    "picked_particles_directory": "data/raia_particles/J423",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle parameters are from the final C1 reconstruction of raiA."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-12707",
+  "arm": "clean",
+  "emdb_res": 2.9,
+  "entry_gb": 437.7,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/12707/data/ole_particles/J1149_particles_exported.cs",
+  "file_size_mb": 48.9,
+  "software": "cryosparc",
+  "micrograph_name_example": ">S11/motioncorrected/FoilHole_10886835_Data_9898585_0_20240610_232029_Fractions_patch_aligned_doseweighted.mrc",
+  "evidence": "cryoSPARC .cs with 87,716 records (header shape) and a location/micrograph_path field holding EPU names with YYYYMMDD_HHMMSS timestamps; 5,372 head records decoded with struct, covering 362 micrographs already in time order (20240610 23:20:29 to 23:52:41). The 1 MB tail was fetched but not decoded. blob/path points to restacked batches (J1149/restack/batch_N_restacked.mrc), so order must come from location/micrograph_path. The record count equals the declared 87,716 final C2 particles; deposited micrographs are motion-corrected dose-weighted averages, not movies.",
+  "imagesets": [
+   {
+    "name": "Aligned and dose-weight averaged micrographs of OLE RNA dimer.",
+    "category": "micrographs - single frame",
+    "directory": "data/ole_particles",
+    "num_images_or_tilt_series": 6324,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/ole_particles/S11/motioncorrected/*doseweighted.mrc",
+    "data_format": "MRC",
+    "details": "The micrographs are the dose-weighted average by patch motion correction in cryosparc."
+   },
+   {
+    "name": "Particle images of OLE RNA dimer.",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/ole_particles",
+    "num_images_or_tilt_series": 87716,
+    "picked_particles_file_pattern": "data/ole_particles/J1149_particles_exported.cs",
+    "picked_particles_directory": "data/ole_particles/J1149",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle parameters are from the final C2 reconstruction of OLE. Local motion trajectories are provided in data/ole_particles/J767."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-12708",
+  "arm": "clean",
+  "emdb_res": 3.1,
+  "entry_gb": 372.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/12708/data/rool_particles/J1150_particles_exported.cs",
+  "file_size_mb": 15.28,
+  "software": "cryosparc",
+  "micrograph_name_example": ">S2/motioncorrected/FoilHole_18054980_Data_18054536_18054538_20240518_075050_fractions_patch_aligned_doseweighted.mrc",
+  "evidence": "The .cs decoded cleanly (506-byte records, 31,656 records, size matches the header) with both blob/path (>J1150/restack/batch_N_restacked.mrc plus blob/idx) and location/micrograph_path carrying EPU timestamps (\u2026_20240518_075050 \u2026 _20240518_173218). Each restacked particle maps to a timestamped micrograph in the same record. 31,656 records equals the listed count for the final D4 reconstruction; the deposited micrographs are dose-weighted motion-corrected averages (4,021), not movies.",
+  "imagesets": [
+   {
+    "name": "Aligned and dose-weight averaged micrographs of ROOL RNA nanocage.",
+    "category": "micrographs - single frame",
+    "directory": "data/rool_particles",
+    "num_images_or_tilt_series": 4021,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/rool_particles/S2/motioncorrected/*doseweighted.mrc",
+    "data_format": "MRC",
+    "details": "The micrographs are the dose-weighted average by patch motion correction in cryosparc."
+   },
+   {
+    "name": "Particle images of ROOL RNA nanocage.",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/rool_particles",
+    "num_images_or_tilt_series": 31656,
+    "picked_particles_file_pattern": "data/rool_particles/J1150_particles_exported.cs",
+    "picked_particles_directory": "data/rool_particles/J1150",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle parameters are from the final D4 reconstruction of ROOL."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-12709",
+  "arm": "clean",
+  "emdb_res": 3.0,
+  "entry_gb": 744.3,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/12709/data/golld_particles/J742_particles_exported.cs",
+  "file_size_mb": 9.8,
+  "software": "cryosparc",
+  "micrograph_name_example": "S1/motioncorrected/FoilHole_3917711_Data_3896439_3896441_20240104_065314_fractions_patch_aligned_doseweighted.mrc",
+  "evidence": "The .cs header declares 20375 records with location/micrograph_path holding EPU names with date and time (20240104_065314 through 20240108_030728 seen); blob/path is only restacked batches (J742/restack/batch_0_restacked.mrc), so the micrograph field is the link. Only aligned dose-weighted micrographs are deposited, no raw movies.",
+  "imagesets": [
+   {
+    "name": "Aligned and dose-weight averaged micrographs of GOLLD RNA nanocage.",
+    "category": "micrographs - single frame",
+    "directory": "data/golld_particles",
+    "num_images_or_tilt_series": 8261,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/golld_particles/S1/motioncorrected/*doseweighted.mrc",
+    "data_format": "MRC",
+    "details": "The micrographs are the dose-weighted average by patch motion correction in cryosparc."
+   },
+   {
+    "name": "Particle images of GOLLD RNA nanocage.",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/golld_particles",
+    "num_images_or_tilt_series": 20375,
+    "picked_particles_file_pattern": "data/golld_particles/J742_particles_exported.cs",
+    "picked_particles_directory": "data/golld_particles/J742",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle parameters are from the final D7 reconstruction of GOLLD."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-13093",
+  "arm": "realistic",
+  "emdb_res": 4.6,
+  "entry_gb": 479.4,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/13093/data/particle_stacks/consensus_particles.star",
+  "file_size_mb": 107.1,
+  "software": "cryosparc (exported to RELION star)",
+  "micrograph_name_example": "J1/imported/000024158988863888632_AM52-2_384_0001.mrc",
+  "evidence": "data/particle_stacks holds consensus_particles.star (107 MB, head 3 MB + tail 1 MB sampled) and final_particles.star (10.8 MB, first 0.8 MB sampled). _rlnMicrographName is a cryoSPARC uid prefix plus the original name with a running index (AM52-2_384_0001, AM52-2_402_0001; tail AM51-4_166_0001); rows are sorted by the uid, not the index, so sorting needs the index parsed out, and the 0 degree (AM51-4) and 20 degree (AM52-2) collections are separate sequences whose relative order the names do not give. I assumed the index is the acquisition counter and did not confirm it against the raw movies. Consensus (about 435k rows by size) and final (about 44k by size) are both subsets of the 591k extracted particle images deposited, with raw and aligned micrographs.",
+  "imagesets": [
+   {
+    "name": "Unaligned multi-frame micrographs of an engineered bEBP-proteasome complex (0 degree tilt)",
+    "category": "micrographs - multiframe",
+    "directory": "data/rawdata_0deg",
+    "num_images_or_tilt_series": 503,
+    "picked_particles_file_pattern": "data/particle_stacks/*.star",
+    "picked_particles_directory": "data/particle_images_0deg_J71",
+    "micrographs_file_pattern": "data/rawdata_0deg/AM51-4_*.tif",
+    "data_format": "TIFF",
+    "details": "Raw micrographs were collected on a Talos Arctica at 200kV equipped with a Gatan K2 camera. Recordings were performed in counting mode at a pixel size of 1.5 A/px with a dose rate of 8.4 electrons/px/s for an exposure time of 12 seconds in dose-fraction mode of 0.3 seconds per-frame resulting in a t"
+   },
+   {
+    "name": "Unaligned multi-frame micrographs of an engineered bEBP-proteasome complex (20 degree tilt)",
+    "category": "micrographs - multiframe",
+    "directory": "data/rawdata_20deg",
+    "num_images_or_tilt_series": 466,
+    "picked_particles_file_pattern": "data/particle_stacks/*.star",
+    "picked_particles_directory": "data/particle_images_20deg_J66",
+    "micrographs_file_pattern": "data/rawdata_20deg/AM52-2_*.tif",
+    "data_format": "TIFF",
+    "details": "Raw micrographs were collected on a Talos Arctica at 200kV equipped with a Gatan K2 camera. Recordings were performed in counting mode at a pixel size of 1.5 A/px with a dose rate of 9.2 electrons/px/s for an exposure time of 12 seconds in dose-fraction mode of 0.3 seconds per-frame resulting in a t"
+   },
+   {
+    "name": "Aligned single-frame micrographs of an engineered bEBP-proteasome complex (0 degree tilt)",
+    "category": "micrographs - single frame",
+    "directory": "data/motioncor_0deg/job002/tiffs",
+    "num_images_or_tilt_series": 503,
+    "picked_particles_file_pattern": "data/particle_stacks/*.star",
+    "picked_particles_directory": "data/particle_images_0deg_J71",
+    "micrographs_file_pattern": "data/motioncor_0deg/job002/tiffs/AM51-4_*.mrc",
+    "data_format": "MRC",
+    "details": "0 degree tilt data. Raw movies of were aligned using MotionCor2 (through Relion) with a binning factor of 1 and a dose of 1.12 electrons/A^2/frame. Full job output is provided in the upstream directory."
+   },
+   {
+    "name": "Aligned single-frame micrographs of an engineered bEBP-proteasome complex (20 degree tilt)",
+    "category": "micrographs - single frame",
+    "directory": "data/motioncor_20deg/job002/tiffs",
+    "num_images_or_tilt_series": 466,
+    "picked_particles_file_pattern": "data/particle_stacks/*.star",
+    "picked_particles_directory": "data/particle_images_20deg_J66",
+    "micrographs_file_pattern": "data/motioncor_20deg/job002/tiffs/AM52-2_*.mrc",
+    "data_format": "MRC",
+    "details": "20 degree tilt data. Raw movies of were aligned using MotionCor2 (through Relion) with a binning factor of 1 and a dose of 1.227 electrons/A^2/frame. Full job output is provided in the upstream directory."
+   },
+   {
+    "name": "Particle images of an engineered bEBP-proteasome complex (0 degree tilt)",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/particle_images_0deg_J71",
+    "num_images_or_tilt_series": 308092,
+    "picked_particles_file_pattern": "data/particle_stacks/*.star",
+    "picked_particles_directory": "data/particle_images_0deg_J71",
+    "micrographs_file_pattern": "data/particle_images_0deg_J71/*_AM51-4_*_particles.mrc",
+    "data_format": "MRC",
+    "details": "0 degree tilt data. Number of frames per file is variable (0 was chosen as placeholder). Number of images indicates the total number of particle images across all files."
+   },
+   {
+    "name": "Particle images of an engineered bEBP-proteasome complex (20 degree tilt)",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/particle_images_20deg_J66",
+    "num_images_or_tilt_series": 283067,
+    "picked_particles_file_pattern": "data/particle_stacks/*.star",
+    "picked_particles_directory": "data/particle_images_20deg_J66",
+    "micrographs_file_pattern": "data/particle_images_20deg_J66/*_AM52-2_*_particles.mrc",
+    "data_format": "MRC",
+    "details": "20 degree tilt data. Number of frames per file is variable (0 was chosen as placeholder). Number of images indicates the total number of particle images across all files."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-13110",
+  "arm": "clean",
+  "emdb_res": 1.9,
+  "entry_gb": 5400.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/13110/data/job150/run_data.star",
+  "file_size_mb": 281.2,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job004/Micrographs/FoilHole_4295969_Data_4295406_4295408_20200205_151317_fractions.mrc",
+  "evidence": "_rlnMicrographName holds EPU names with YYYYMMDD_HHMMSS timestamps (20200205_151317 at the head, 20200207_111303 at the tail), and _rlnImageName points at the per-micrograph Polish/job144 shiny stacks. This is the Refine3D run_data.star of the 546199 polished particles (size over bytes-per-row is consistent with that count); raw TIFF movies and motion-corrected micrographs are deposited.",
+  "imagesets": [
+   {
+    "name": "Unaligned multi-frame micrographs of human Connexin 26 dodecamer at 90mmHg PCO2, pH7.4",
+    "category": "micrographs - multiframe",
+    "directory": "data/Images-Disc1",
+    "num_images_or_tilt_series": 11647,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/Images-Disc1/GridSquare*/Data/FoilHole*.tiff",
+    "data_format": "TIFF",
+    "details": ""
+   },
+   {
+    "name": "Motion corrected micrographs of human Connexin 26 dodecamer at 90mmHg PCO2, pH7.4",
+    "category": "micrographs - multiframe",
+    "directory": "data/MotionCorr",
+    "num_images_or_tilt_series": 11647,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/MotionCorr/job004/Micrographs/*.mrc",
+    "data_format": "MRC",
+    "details": ""
+   },
+   {
+    "name": "Polish job for human Connexin 26 dodecamer at 90mmHg PCO2, pH7.4",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data/job144",
+    "num_images_or_tilt_series": 546199,
+    "picked_particles_file_pattern": "data/job144/Micrographs/*shiny.mrcs",
+    "picked_particles_directory": "data/job144/Micrographs",
+    "micrographs_file_pattern": "",
+    "data_format": "MRCS",
+    "details": ""
+   },
+   {
+    "name": "Relion Refine job for human Connexin 26 dodecamer at 90mmHg PCO2, pH7.4",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data/job150",
+    "num_images_or_tilt_series": 546199,
+    "picked_particles_file_pattern": "data/job150/run_data.star",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "",
+    "data_format": "MRCS",
+    "details": ""
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-13222",
+  "arm": "clean",
+  "emdb_res": 2.14,
+  "entry_gb": 168.5,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/13222/data/Polish/Desen/shiny_desensitized.star",
+  "file_size_mb": 31.1,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job002/k3_frames_b/Images-Disc1/GridSquare_18936888/Data/FoilHole_18948905_Data_18938398_0_20240319_113918_fractions.mrc",
+  "evidence": "_rlnMicrographName and _rlnImageName both hold EPU names with YYYYMMDD_HHMMSS timestamps (20240319_113918 at the head, 20240320_085538 at the tail), and the file is already in that order. Only shiny_desensitized.star was sampled, not shiny_primed.star; its size implies about 57k particles, and the declared 18,711 looks like a count of per-micrograph stacks. Only polished per-micrograph particle stacks for the two final states are deposited, no raw micrographs or movies.",
+  "imagesets": [
+   {
+    "name": "Images containing particles associated with the desensitized state",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data/Polish/Desen/k3_frames_b/Images-Disc1",
+    "num_images_or_tilt_series": 18711,
+    "picked_particles_file_pattern": "data/Polish/Desen/shiny_desensitized.star",
+    "picked_particles_directory": "data/J655_desen",
+    "micrographs_file_pattern": "data/Polish/Desen/k3_frames_b/Images-Disc1/GridSquare_1893****/Data/FoilHole_********_Data_********_0_202403**_******_fractions_shiny.mrcs",
+    "data_format": "MRCS",
+    "details": "Particle positions in corresponding cs files"
+   },
+   {
+    "name": "Images containing particles associated with the partially locked state",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data/Polish/Primed/k3_frames_b/Images-Disc1",
+    "num_images_or_tilt_series": 21062,
+    "picked_particles_file_pattern": "data/Polish/Primed/shiny_primed.star",
+    "picked_particles_directory": "data/J661_primed",
+    "micrographs_file_pattern": "data/Polish/Primed/k3_frames_b/Images-Disc1/GridSquare_1893****/Data/FoilHole_********_Data_********_0_202403**_******_fractions_shiny.mrcs",
+    "data_format": "MRCS",
+    "details": "Particle positions in corresponding cs files"
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-13345",
+  "arm": "clean",
+  "emdb_res": 2.03,
+  "entry_gb": 16600.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/13345/data/wt/unrotated/trna_a-p_PDB-9TMI_EMD-56070/wt.unrotated.trna_a-p.star",
+  "file_size_mb": 21.27,
+  "software": "cryosparc",
+  "micrograph_name_example": "J4/motioncorrected/010000611699815684365_FoilHole_30297159_Data_29288863_29288865_20220330_045734_fractions_patch_aligned_doseweighted.mrc",
+  "evidence": "Only one of the entry's 30 particle star files was sampled (wt, unrotated, A+P tRNA) to stay within the byte cap; the other 29 are assumed, not verified, to share the layout. In it _rlnMicrographName carries EPU timestamps (\u2026_20220329_170846 \u2026 _20220330_134337) while _rlnImageName points at restacked batches (J229/restack/batch_0_restacked.mrc), and rows are not in time order so a sort is needed. Size / ~302 bytes per row gives about 73.9k rows against 73,907 listed; each star is one final 3D class after classification and polishing, and raw TIFF movies are deposited per sample.",
+  "imagesets": [
+   {
+    "name": "Unaligned multi-frame micrographs of E. coli 70S ribosome",
+    "category": "micrographs - multiframe",
+    "directory": "data/wt/movies",
+    "num_images_or_tilt_series": 15518,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/wt/movies/*.tiff",
+    "data_format": "TIFF",
+    "details": "Movies were collected using a Titan Krios G3i microscope (Thermo Fisher Scientific) operating at 300 kV equipped with a K3 BioQuantum detector (Gatan) at the Karolinska Institutet 3D-EM facility in Solna, Sweden. The data was acquired using EPU software (Thermo Fisher Scientific) with a pixel size o"
+   },
+   {
+    "name": "PDB 9TMI / EMD-56070: E. coli 70S ribosome with A- and P-site tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/wt/unrotated/trna_a-p_PDB-9TMI_EMD-56070",
+    "num_images_or_tilt_series": 73907,
+    "picked_particles_file_pattern": "data/wt/unrotated/trna_a-p_PDB-9TMI_EMD-56070/wt.unrotated.trna_a-p.star",
+    "picked_particles_directory": "data/wt/unrotated/trna_a-p_PDB-9TMI_EMD-56070/J229/restack/",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7585"
+   },
+   {
+    "name": "EMD-56834: E. coli 70S ribosome with P-site tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/wt/unrotated/trna_p_EMD-56834",
+    "num_images_or_tilt_series": 97445,
+    "picked_particles_file_pattern": "data/wt/unrotated/trna_p_EMD-56834/wt.unrotated.trna_p.star",
+    "picked_particles_directory": "data/wt/unrotated/trna_p_EMD-56834/J231/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7585"
+   },
+   {
+    "name": "EMD-56835: E. coli 70S ribosome without tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/wt/unrotated/trna_vacant_EMD-56835",
+    "num_images_or_tilt_series": 166130,
+    "picked_particles_file_pattern": "data/wt/unrotated/trna_vacant_EMD-56835/wt.unrotated.trna_vacant.star",
+    "picked_particles_directory": "data/wt/unrotated/trna_vacant_EMD-56835/J230/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7585"
+   },
+   {
+    "name": "PDB 9TNL / EMD-56091: E. coli 70S ribosome with A/P- and P/E-site tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/wt/rotated/trna_ap-pe_PDB-9TNL_EMD-56091",
+    "num_images_or_tilt_series": 69415,
+    "picked_particles_file_pattern": "data/wt/rotated/trna_ap-pe_PDB-9TNL_EMD-56091/wt.rotated.trna_ap-pe.star",
+    "picked_particles_directory": "data/wt/rotated/trna_ap-pe_PDB-9TNL_EMD-56091/J232/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7585"
+   },
+   {
+    "name": "EMD-56836: E. coli 70S ribosome with A- and P/E-site tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/wt/rotated/trna_a-pe_EMD-56836",
+    "num_images_or_tilt_series": 49259,
+    "picked_particles_file_pattern": "data/wt/rotated/trna_a-pe_EMD-56836/wt.rotated.trna_a-pe.star",
+    "picked_particles_directory": "data/wt/rotated/trna_a-pe_EMD-56836/J233/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7585"
+   },
+   {
+    "name": "EMD-56837: E. coli 70S ribosome with P/E-site tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/wt/rotated/trna_pe_EMD-56837",
+    "num_images_or_tilt_series": 34872,
+    "picked_particles_file_pattern": "data/wt/rotated/trna_pe_EMD-56837/wt.rotated.trna_pe.star",
+    "picked_particles_directory": "data/wt/rotated/trna_pe_EMD-56837/J234/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7585"
+   },
+   {
+    "name": "Unaligned multi-frame micrographs of E. coli 70S ribosome, trapped conformational ground state of SSU-h44 apical loop",
+    "category": "micrographs - multiframe",
+    "directory": "data/h44-top_gs/movies",
+    "num_images_or_tilt_series": 18448,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/h44-top_gs/movies/*.tiff",
+    "data_format": "TIFF",
+    "details": "Movies were collected using a Titan Krios G3i microscope (Thermo Fisher Scientific) operating at 300 kV equipped with a K3 BioQuantum detector (Gatan) at the Karolinska Institutet 3D-EM facility in Solna, Sweden. The data was acquired using EPU software (Thermo Fisher Scientific) with a pixel size o"
+   },
+   {
+    "name": "PDB 9TQA / EMD-56128: E. coli 70S ribosome, trapped conformational ground state of SSU-h44 apical loop, with A- and P-site tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/h44-top_gs/unrotated/trna_a-p_PDB-9TQA_EMD-56128",
+    "num_images_or_tilt_series": 81491,
+    "picked_particles_file_pattern": "data/h44-top_gs/unrotated/trna_a-p_PDB-9TQA_EMD-56128/h44-top_gs.unrotated.trna_a-p.star",
+    "picked_particles_directory": "data/h44-top_gs/unrotated/trna_a-p_PDB-9TQA_EMD-56128/J110/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7585"
+   },
+   {
+    "name": "EMD-56839: E. coli 70S ribosome, trapped conformational ground state of SSU-h44 apical loop, with P-site tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/h44-top_gs/unrotated/trna_p_EMD-56839",
+    "num_images_or_tilt_series": 86813,
+    "picked_particles_file_pattern": "data/h44-top_gs/unrotated/trna_p_EMD-56839/h44-top_gs.unrotated.trna_p.star",
+    "picked_particles_directory": "data/h44-top_gs/unrotated/trna_p_EMD-56839/J112/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7585"
+   },
+   {
+    "name": "EMD-56840: E. coli 70S ribosome, trapped conformational ground state of SSU-h44 apical loop, without tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/h44-top_gs/unrotated/trna_vacant_EMD-56840",
+    "num_images_or_tilt_series": 72339,
+    "picked_particles_file_pattern": "data/h44-top_gs/unrotated/trna_vacant_EMD-56840/h44-top_gs.unrotated.trna_vacant.star",
+    "picked_particles_directory": "data/h44-top_gs/unrotated/trna_vacant_EMD-56840/J111/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7585"
+   },
+   {
+    "name": "PDB 28UH / EMD-56827: E. coli 70S ribosome, trapped conformational ground state of SSU-h44 apical loop, with A/P- and P/E-site tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/h44-top_gs/rotated/trna_ap-pe_PDB-28UH_EMD-56827",
+    "num_images_or_tilt_series": 75660,
+    "picked_particles_file_pattern": "data/h44-top_gs/rotated/trna_ap-pe_PDB-28UH_EMD-56827/h44-top_gs.rotated.trna_ap-pe.star",
+    "picked_particles_directory": "data/h44-top_gs/rotated/trna_ap-pe_PDB-28UH_EMD-56827/J113/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7585"
+   },
+   {
+    "name": "EMD-56841: E. coli 70S ribosome, trapped conformational ground state of SSU-h44 apical loop, with A- and P/E-site tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/h44-top_gs/rotated/trna_a-pe_EMD-56841",
+    "num_images_or_tilt_series": 53199,
+    "picked_particles_file_pattern": "data/h44-top_gs/rotated/trna_a-pe_EMD-56841/h44-top_gs.rotated.trna_a-pe.star",
+    "picked_particles_directory": "data/h44-top_gs/rotated/trna_a-pe_EMD-56841/J114/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7585"
+   },
+   {
+    "name": "EMD-56842: E. coli 70S ribosome, trapped conformational ground state of SSU-h44 apical loop, with P/E-site tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/h44-top_gs/rotated/trna_pe_EMD-56842",
+    "num_images_or_tilt_series": 38095,
+    "picked_particles_file_pattern": "data/h44-top_gs/rotated/trna_pe_EMD-56842/h44-top_gs.rotated.trna_pe.star",
+    "picked_particles_directory": "data/h44-top_gs/rotated/trna_pe_EMD-56842/J115/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7585"
+   },
+   {
+    "name": "Unaligned multi-frame micrographs of E. coli 70S ribosome, trapped conformational excited state of SSU-h44 apical loop",
+    "category": "micrographs - multiframe",
+    "directory": "data/h44-top_es/movies",
+    "num_images_or_tilt_series": 19249,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/h44-top_es/movies/*.tiff",
+    "data_format": "TIFF",
+    "details": "Movies were collected using a Titan Krios G3i microscope (Thermo Fisher Scientific) operating at 300 kV equipped with a K3 BioQuantum detector (Gatan) at the Karolinska Institutet 3D-EM facility in Solna, Sweden. The data was acquired using EPU software (Thermo Fisher Scientific) with a pixel size o"
+   },
+   {
+    "name": "PDB 28UI / EMD-56828: E. coli 70S ribosome, trapped conformational excited state of SSU-h44 apical loop, with A- and P-site tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/h44-top_es/unrotated/trna_a-p_PDB-28UI_EMD-56828",
+    "num_images_or_tilt_series": 80169,
+    "picked_particles_file_pattern": "data/h44-top_es/unrotated/trna_a-p_PDB-28UI_EMD-56828/h44-top_es.unrotated.trna_a-p.star",
+    "picked_particles_directory": "data/h44-top_es/unrotated/trna_a-p_PDB-28UI_EMD-56828/J106/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7585"
+   },
+   {
+    "name": "EMD-56843: E. coli 70S ribosome, trapped conformational excited state of SSU-h44 apical loop, with P-site tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/h44-top_es/unrotated/trna_p_EMD-56843",
+    "num_images_or_tilt_series": 85044,
+    "picked_particles_file_pattern": "data/h44-top_es/unrotated/trna_p_EMD-56843/h44-top_es.unrotated.trna_p.star",
+    "picked_particles_directory": "data/h44-top_es/unrotated/trna_p_EMD-56843/J107/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7585"
+   },
+   {
+    "name": "EMD-56844: E. coli 70S ribosome, trapped conformational excited state of SSU-h44 apical loop, without tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/h44-top_es/unrotated/trna_vacant_EMD-56844",
+    "num_images_or_tilt_series": 84558,
+    "picked_particles_file_pattern": "data/h44-top_es/unrotated/trna_vacant_EMD-56844/h44-top_es.unrotated.trna_vacant.star",
+    "picked_particles_directory": "data/h44-top_es/unrotated/trna_vacant_EMD-56844/J108/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7585"
+   },
+   {
+    "name": "PDB 28UJ / EMD-56829: E. coli 70S ribosome, trapped conformational excited state of SSU-h44 apical loop, with A/P- and P/E-site tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/h44-top_es/rotated/trna_ap-pe_PDB-28UJ_EMD-56829",
+    "num_images_or_tilt_series": 62030,
+    "picked_particles_file_pattern": "data/h44-top_es/rotated/trna_ap-pe_PDB-28UJ_EMD-56829/h44-top_es.rotated.trna_ap-pe.star",
+    "picked_particles_directory": "data/h44-top_es/rotated/trna_ap-pe_PDB-28UJ_EMD-56829/J109/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7585"
+   },
+   {
+    "name": "EMD-56845: E. coli 70S ribosome, trapped conformational excited state of SSU-h44 apical loop, with A- and P/E-site tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/h44-top_es/rotated/trna_a-pe_EMD-56845",
+    "num_images_or_tilt_series": 39381,
+    "picked_particles_file_pattern": "data/h44-top_es/rotated/trna_a-pe_EMD-56845/h44-top_es.rotated.trna_a-pe.star",
+    "picked_particles_directory": "data/h44-top_es/rotated/trna_a-pe_EMD-56845/J110/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7585"
+   },
+   {
+    "name": "EMD-56846: E. coli 70S ribosome, trapped conformational excited state of SSU-h44 apical loop, with P/E-site tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/h44-top_es/rotated/trna_pe_EMD-56846",
+    "num_images_or_tilt_series": 36302,
+    "picked_particles_file_pattern": "data/h44-top_es/rotated/trna_pe_EMD-56846/h44-top_es.rotated.trna_pe.star",
+    "picked_particles_directory": "data/h44-top_es/rotated/trna_pe_EMD-56846/J111/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7585"
+   },
+   {
+    "name": "Unaligned multi-frame micrographs of E. coli 70S ribosome, conformational ground state mutation in SSU-h41",
+    "category": "micrographs - multiframe",
+    "directory": "data/h41_gs/movies",
+    "num_images_or_tilt_series": 5412,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/h41_gs/movies/*.tiff",
+    "data_format": "TIFF",
+    "details": "Movies were collected using a Titan Krios G3i microscope (Thermo Fisher Scientific) operating at 300 kV equipped with a K3 BioQuantum detector (Gatan) at the Karolinska Institutet 3D-EM facility in Solna, Sweden. The data was acquired using EPU software (Thermo Fisher Scientific) with a pixel size o"
+   },
+   {
+    "name": "PDB 28UK / EMD-56830: E. coli 70S ribosome, conformational ground state mutation in SSU-h41, with A- and P-site tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/h41_gs/unrotated/trna_a-p_PDB-28UK_EMD-56830",
+    "num_images_or_tilt_series": 23232,
+    "picked_particles_file_pattern": "data/h41_gs/unrotated/trna_a-p_PDB-28UK_EMD-56830/h41_gs.unrotated.trna_a-p.star",
+    "picked_particles_directory": "data/h41_gs/unrotated/trna_a-p_PDB-28UK_EMD-56830/J109/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7575"
+   },
+   {
+    "name": "EMD-56847: E. coli 70S ribosome, conformational ground state mutation in SSU-h41, with P-site tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/h41_gs/unrotated/trna_p_EMD-56847",
+    "num_images_or_tilt_series": 36584,
+    "picked_particles_file_pattern": "data/h41_gs/unrotated/trna_p_EMD-56847/h41_gs.unrotated.trna_p.star",
+    "picked_particles_directory": "data/h41_gs/unrotated/trna_p_EMD-56847/J111/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7575"
+   },
+   {
+    "name": "EMD-56848: E. coli 70S ribosome, conformational ground state mutation in SSU-h41, without tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/h41_gs/unrotated/trna_vacant_EMD-56848",
+    "num_images_or_tilt_series": 31773,
+    "picked_particles_file_pattern": "data/h41_gs/unrotated/trna_vacant_EMD-56848/h41_gs.unrotated.trna_vacant.star",
+    "picked_particles_directory": "data/h41_gs/unrotated/trna_vacant_EMD-56848/J110/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7575"
+   },
+   {
+    "name": "PDB 28UL / EMD-56831: E. coli 70S ribosome, conformational ground state mutation in SSU-h41, with A/P- and P/E-site tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/h41_gs/rotated/trna_ap-pe_PDB-28UL_EMD-56831",
+    "num_images_or_tilt_series": 13469,
+    "picked_particles_file_pattern": "data/h41_gs/rotated/trna_ap-pe_PDB-28UL_EMD-56831/h41_gs.rotated.trna_ap-pe.star",
+    "picked_particles_directory": "data/h41_gs/rotated/trna_ap-pe_PDB-28UL_EMD-56831/J112/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7575"
+   },
+   {
+    "name": "EMD-56849: E. coli 70S ribosome, conformational ground state mutation in SSU-h41, with A- and P/E-site tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/h41_gs/rotated/trna_a-pe_EMD-56849",
+    "num_images_or_tilt_series": 3152,
+    "picked_particles_file_pattern": "data/h41_gs/rotated/trna_a-pe_EMD-56849/h41_gs.rotated.trna_a-pe.star",
+    "picked_particles_directory": "data/h41_gs/rotated/trna_a-pe_EMD-56849/J114/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7575"
+   },
+   {
+    "name": "EMD-56850: E. coli 70S ribosome, conformational ground state mutation in SSU-h41, with P/E-site tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/h41_gs/rotated/trna_pe_EMD-56850",
+    "num_images_or_tilt_series": 10172,
+    "picked_particles_file_pattern": "data/h41_gs/rotated/trna_pe_EMD-56850/h41_gs.rotated.trna_pe.star",
+    "picked_particles_directory": "data/h41_gs/rotated/trna_pe_EMD-56850/J113/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7575"
+   },
+   {
+    "name": "Unaligned multi-frame micrographs of E. coli 70S ribosome, conformational excited state mutation in SSU-h41",
+    "category": "micrographs - multiframe",
+    "directory": "data/h41_es/movies",
+    "num_images_or_tilt_series": 6193,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/h41_es/movies/*.tiff",
+    "data_format": "TIFF",
+    "details": "Movies were collected using a Titan Krios G3i microscope (Thermo Fisher Scientific) operating at 300 kV equipped with a K3 BioQuantum detector (Gatan) at the Karolinska Institutet 3D-EM facility in Solna, Sweden. The data was acquired using EPU software (Thermo Fisher Scientific) with a pixel size o"
+   },
+   {
+    "name": "PDB 28UM / EMD-56832: E. coli 70S ribosome, conformational excited state mutation in SSU-h41, with A- and P-site tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/h41_es/unrotated/trna_a-p_PDB-28UM_EMD-56832",
+    "num_images_or_tilt_series": 34748,
+    "picked_particles_file_pattern": "data/h41_es/unrotated/trna_a-p_PDB-28UM_EMD-56832/h41_es.unrotated.trna_a-p.star",
+    "picked_particles_directory": "data/h41_es/unrotated/trna_a-p_PDB-28UM_EMD-56832/J261/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7575"
+   },
+   {
+    "name": "EMD-56851: E. coli 70S ribosome, conformational excited state mutation in SSU-h41, with P-site tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/h41_es/unrotated/trna_p_EMD-56851",
+    "num_images_or_tilt_series": 34669,
+    "picked_particles_file_pattern": "data/h41_es/unrotated/trna_p_EMD-56851/h41_es.unrotated.trna_p.star",
+    "picked_particles_directory": "data/h41_es/unrotated/trna_p_EMD-56851/J262/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7575"
+   },
+   {
+    "name": "EMD-56852: E. coli 70S ribosome, conformational excited state mutation in SSU-h41, without tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/h41_es/unrotated/trna_vacant_EMD-56852",
+    "num_images_or_tilt_series": 58515,
+    "picked_particles_file_pattern": "data/h41_es/unrotated/trna_vacant_EMD-56852/h41_es.unrotated.trna_vacant.star",
+    "picked_particles_directory": "data/h41_es/unrotated/trna_vacant_EMD-56852/J263/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7575"
+   },
+   {
+    "name": "PDB 28UN / EMD-56833: E. coli 70S ribosome, conformational excited state mutation in SSU-h41, with A/P- and P/E-site tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/h41_es/rotated/trna_ap-pe_PDB-28UN_EMD-56833",
+    "num_images_or_tilt_series": 14786,
+    "picked_particles_file_pattern": "data/h41_es/rotated/trna_ap-pe_PDB-28UN_EMD-56833/h41_es.rotated.trna_ap-pe.star",
+    "picked_particles_directory": "data/h41_es/rotated/trna_ap-pe_PDB-28UN_EMD-56833/J264/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7575"
+   },
+   {
+    "name": "EMD-56853: E. coli 70S ribosome, conformational excited state mutation in SSU-h41, with A- and P/E-site tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/h41_es/rotated/trna_a-pe_EMD-56853",
+    "num_images_or_tilt_series": 4860,
+    "picked_particles_file_pattern": "data/h41_es/rotated/trna_a-pe_EMD-56853/h41_es.rotated.trna_a-pe.star",
+    "picked_particles_directory": "data/h41_es/rotated/trna_a-pe_EMD-56853/J266/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7575"
+   },
+   {
+    "name": "EMD-56854: E. coli 70S ribosome, conformational excited state mutation in SSU-h41, with P/E-site tRNA",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/h41_es/rotated/trna_pe_EMD-56854",
+    "num_images_or_tilt_series": 9271,
+    "picked_particles_file_pattern": "data/h41_es/rotated/trna_pe_EMD-56854/h41_es.rotated.trna_pe.star",
+    "picked_particles_directory": "data/h41_es/rotated/trna_pe_EMD-56854/J265/restack",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle stack after 3D classification, reference-based motion correction, 3D variability analysis. With local + global CTF refinement and negative EWS correction.\n\nPixel size after calibration against PDB 4YBB is 0.7575"
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-13357",
+  "arm": "clean",
+  "emdb_res": 6.32,
+  "entry_gb": 3900.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/13357/data/particles/EMD-50108_particlestack.star",
+  "file_size_mb": 14.6,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job002/Movies/FoilHole_27365400_Data_27363832_27363834_20220427_180441_fractions.mrc",
+  "evidence": "_rlnMicrographName and _rlnImageOriginalName (Polish/job016 shiny stacks) carry EPU names with date and time, 20220427_180441 in the first row and 20220428_102418 in the last row (035251@, matching the imageset count). The first tail request returned 403 Forbidden; a retry succeeded.",
+  "imagesets": [
+   {
+    "name": "Unaligned multi-frame movies of Danio rerio tRNA ligase complex (full-length version)",
+    "category": "micrographs - multiframe",
+    "directory": "data/Movies",
+    "num_images_or_tilt_series": 10703,
+    "picked_particles_file_pattern": "data/particles/EMD-50108_particlestack.star",
+    "picked_particles_directory": "data/particles",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "TIFF",
+    "details": "Gain-corrected, unaligned multi-frame movies collected with Krios G3i microscope + K3 detector (superresolution mode, binned 2x with EPU). Voltage: 300 kV; spherical aberration: 2.7; dose per frame: 1 e/A^2 (total dose: 39.41 e/A^2 fractionated over 40 frames). Defocus range (nominal): -2.1, -1.8, -"
+   },
+   {
+    "name": "Aligned particles of Danio rerio tRNA ligase complex (full-length version)",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/particles",
+    "num_images_or_tilt_series": 35251,
+    "picked_particles_file_pattern": "data/particles/EMD-50108_particlestack.star",
+    "picked_particles_directory": "data/particles",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "MRCS",
+    "details": "Aligned particles with corresponding Relion-3 STAR file. Micrographs were initially binned 2x during Motion correction."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-13358",
+  "arm": "clean",
+  "emdb_res": 3.33,
+  "entry_gb": 3700.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/13358/data/particles/EMD-52744_particlestack.star",
+  "file_size_mb": 77.2,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job002/Movies/FoilHole_5081842_Data_5081197_5081199_20241105_213828_fractions.mrc",
+  "evidence": "_rlnMicrographName (and _rlnImageOriginalName, pointing at Polish/job061 shiny stacks) carry EPU names with date and time (first 20241105_213828, last row 20241106_120038). Last row is 00179455@EMD-52744_particlestack.mrcs, matching the 179,455 declared polished particles; raw movies are deposited.",
+  "imagesets": [
+   {
+    "name": "Unaligned multi-frame movies of Danio rerio tRNA ligase complex (truncated variant)",
+    "category": "micrographs - multiframe",
+    "directory": "data/Movies",
+    "num_images_or_tilt_series": 9942,
+    "picked_particles_file_pattern": "data/particles/EMD-52744_particlestack.star",
+    "picked_particles_directory": "data/particles",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "TIFF",
+    "details": "Gain-corrected, unaligned multi-frame movies collected with Krios G3i microscope + K3 detector (superresolution mode, binned 2x with EPU) with 20 deg stage tilt. Voltage: 300 kV; spherical aberration: 2.7; dose per frame: 1 e/A^2 (total dose: 41.09 e/A^2 fractionated over 40 frames). Defocus range ("
+   },
+   {
+    "name": "Aligned particles of Danio rerio tRNA ligase complex (truncated variant)",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/particles",
+    "num_images_or_tilt_series": 179455,
+    "picked_particles_file_pattern": "data/particles/EMD-52744_particlestack.star",
+    "picked_particles_directory": "data/particles",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "MRCS",
+    "details": "Aligned particles with corresponding Relion-3 STAR file. Micrographs were initially binned 2x during Motion correction."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-13392",
+  "arm": "clean",
+  "emdb_res": 2.97,
+  "entry_gb": 666.2,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/13392/data/EMD-51665_particles/EMD-51665_particlestack.star",
+  "file_size_mb": 94.93,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job002/Movies/FoilHole_21077070_Data_21072568_21072570_20240221_095229_fractions.mrc",
+  "evidence": "_rlnMicrographName holds EPU names with full timestamps (FoilHole_21077070_..._20240221_095229 in the first rows, FoilHole_21077732_..._20240221_125253 in the last). Last _rlnImageName is 218734@, matching the declared 218,734 polished particles, and the movies are deposited.",
+  "imagesets": [
+   {
+    "name": "Unaligned multi-frame movies of C. thermocellum UvrA",
+    "category": "micrographs - multiframe",
+    "directory": "data/Movies",
+    "num_images_or_tilt_series": 1511,
+    "picked_particles_file_pattern": "data/EMD-51665_particles/EMD-51665_particlestack.star",
+    "picked_particles_directory": "data/EMD-51665_particles",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "TIFF",
+    "details": "Gain-corrected, unaligned multi-frame movies collected with Krios G3i microscope + K3 detector (superresolution mode, binned 2x with EPU) with 20 deg stage tilt. Voltage: 300 kV; spherical aberration: 2.7; dose per frame: ~1 e/A^2 (total dose: 41.93 e/A^2 fractionated over 40 frames). Defocus range "
+   },
+   {
+    "name": "Aligned particles of C. thermocellum UvrA (basal conformation)",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/EMD-51665_particles",
+    "num_images_or_tilt_series": 218734,
+    "picked_particles_file_pattern": "data/EMD-51665_particles/EMD-51665_particlestack.star",
+    "picked_particles_directory": "data/EMD-51665_particles",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "MRCS",
+    "details": "Aligned particles with corresponding STAR file. Micrographs were initially binned 2x during Motion correction."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-13393",
+  "arm": "clean",
+  "emdb_res": 2.96,
+  "entry_gb": 764.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/13393/data/EMD-51666_particles/EMD-51666_particlestack.star",
+  "file_size_mb": 131.2,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job002/Movies/FoilHole_21096811_Data_21096338_21096340_20240221_132438_fractions.mrc",
+  "evidence": "_rlnMicrographName holds EPU names with YYYYMMDD_HHMMSS (20240221_132438 at the start, 20240221_163038 at the tail); rows are ordered by FoilHole id, roughly but not strictly by time. The last row is 316934@EMD-51666_particlestack.mrcs, matching the 316,934 polished particles of the one deposited map; raw movies are deposited.",
+  "imagesets": [
+   {
+    "name": "Unaligned multi-frame movies of C. thermocellum UvrA in complex with AMPPNP",
+    "category": "micrographs - multiframe",
+    "directory": "data/Movies",
+    "num_images_or_tilt_series": 1701,
+    "picked_particles_file_pattern": "data/EMD-51666_particles/EMD-51666_particlestack.star",
+    "picked_particles_directory": "data/EMD-51666_particles",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "TIFF",
+    "details": "Gain-corrected, unaligned multi-frame movies collected with Krios G3i microscope + K3 detector (superresolution mode, binned 2x with EPU) with 20 deg stage tilt. Voltage: 300 kV; spherical aberration: 2.7; dose per frame: ~1 e/A^2 (total dose: 41.93 e/A^2 fractionated over 40 frames). Defocus range "
+   },
+   {
+    "name": "Aligned particles of C. thermocellum UvrA in complex with AMPPNP (basal conformation)",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/EMD-51666_particles",
+    "num_images_or_tilt_series": 316934,
+    "picked_particles_file_pattern": "data/EMD-51666_particles/EMD-51666_particlestack.star",
+    "picked_particles_directory": "data/EMD-51666_particles",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "MRCS",
+    "details": "Aligned particles with corresponding STAR file. Micrographs were initially binned 2x during Motion correction."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-13394",
+  "arm": "clean",
+  "emdb_res": 3.1,
+  "entry_gb": 4000.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/13394/data/EMD-51668_particles/EMD-51668_particlestack.star",
+  "file_size_mb": 108.67,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job004/Movies/230920-untilted/FoilHole_20517741_Data_20509699_20509701_20230921_025216_fractions.mrc",
+  "evidence": "_rlnMicrographName holds EPU names with YYYYMMDD_HHMMSS timestamps and the session folder (230920-untilted 20230921_025216 at the head, 231025-tilted 20231026_082500 at the tail); last row is image 234095, matching the stated count for EMD-51668. Only this one of three per-map star files was sampled (EMD-51667 46.0 MB and EMD-51669 63.4 MB were HEAD-checked only); all three are final per-conformation stacks, and the data span three sessions (untilted and 30 degree tilted), so time order mixes tilt conditions.",
+  "imagesets": [
+   {
+    "name": "Unaligned multi-frame movies of C. thermocellum UvrA in complex with unmodified DNA and AMPPNP (untilted movies)",
+    "category": "micrographs - multiframe",
+    "directory": "data/Movies/230920-untilted",
+    "num_images_or_tilt_series": 3540,
+    "picked_particles_file_pattern": "data/EMD-5166*_particles/*.star",
+    "picked_particles_directory": "data/EMD-5166*_particles",
+    "micrographs_file_pattern": "data/Movies/230920-untilted/*.tiff",
+    "data_format": "TIFF",
+    "details": "Gain-corrected, unaligned multi-frame movies collected with Krios G3i microscope + K3 detector (superresolution mode, binned 2x with EPU) with 0 deg stage tilt. Voltage: 300 kV; spherical aberration: 2.7; dose per frame: ~1 e/A^2 (total dose: 40.49 e/A^2 fractionated over 40 frames). Defocus range ("
+   },
+   {
+    "name": "Unaligned multi-frame movies of C. thermocellum UvrA in complex with unmodified DNA and AMPPNP (tilted movies #1)",
+    "category": "micrographs - multiframe",
+    "directory": "data/Movies/230920-tilted",
+    "num_images_or_tilt_series": 3858,
+    "picked_particles_file_pattern": "data/EMD-5166*_particles/*.star",
+    "picked_particles_directory": "data/EMD-5166*_particles",
+    "micrographs_file_pattern": "data/Movies/230920-tilted/*.tiff",
+    "data_format": "TIFF",
+    "details": "Gain-corrected, unaligned multi-frame movies collected with Krios G3i microscope + K3 detector (superresolution mode, binned 2x with EPU) with 30 deg stage tilt. Voltage: 300 kV; spherical aberration: 2.7; dose per frame: ~1 e/A^2 (total dose: 40.49 e/A^2 fractionated over 40 frames). Defocus range "
+   },
+   {
+    "name": "Unaligned multi-frame movies of C. thermocellum UvrA in complex with unmodified DNA and AMPPNP (tilted movies #2)",
+    "category": "micrographs - multiframe",
+    "directory": "data/Movies/231025-tilted",
+    "num_images_or_tilt_series": 3509,
+    "picked_particles_file_pattern": "data/EMD-5166*_particles/*.star",
+    "picked_particles_directory": "data/EMD-5166*_particles",
+    "micrographs_file_pattern": "data/Movies/231025-tilted/*.tiff",
+    "data_format": "TIFF",
+    "details": "Gain-corrected, unaligned multi-frame movies collected with Krios G3i microscope + K3 detector (superresolution mode, binned 2x with EPU) with 30 deg stage tilt. Voltage: 300 kV; spherical aberration: 2.7; dose per frame: ~1 e/A^2 (total dose: 41.01 e/A^2 fractionated over 40 frames). Defocus range "
+   },
+   {
+    "name": "Aligned particles of C. thermocellum UvrA in complex with unmodified DNA and AMPPNP (basal conformation)",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/EMD-51667_particles",
+    "num_images_or_tilt_series": 99271,
+    "picked_particles_file_pattern": "data/EMD-51667_particles/EMD-51667_particlestack.star",
+    "picked_particles_directory": "data/EMD-51667_particles",
+    "micrographs_file_pattern": "data/Movies",
+    "data_format": "MRCS",
+    "details": "Aligned particles with corresponding STAR file. Micrographs were initially binned 2x during Motion correction."
+   },
+   {
+    "name": "Aligned particles of C. thermocellum UvrA in complex with unmodified DNA and AMPPNP (ATP-bound conformation 1)",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/EMD-51668_particles",
+    "num_images_or_tilt_series": 234095,
+    "picked_particles_file_pattern": "data/EMD-51668_particles/EMD-51668_particlestack.star",
+    "picked_particles_directory": "data/EMD-51668_particles",
+    "micrographs_file_pattern": "data/Movies",
+    "data_format": "MRCS",
+    "details": "Aligned particles with corresponding STAR file. Micrographs were initially binned 2x during Motion correction."
+   },
+   {
+    "name": "Aligned particles of C. thermocellum UvrA in complex with unmodified DNA and AMPPNP (ATP-bound conformation 2)",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/EMD-51669_particles",
+    "num_images_or_tilt_series": 136758,
+    "picked_particles_file_pattern": "data/EMD-51669_particles/EMD-51669_particlestack.star",
+    "picked_particles_directory": "data/EMD-51669_particles",
+    "micrographs_file_pattern": "data/Movies",
+    "data_format": "MRCS",
+    "details": "Aligned particles with corresponding STAR file. Micrographs were initially binned 2x during Motion correction."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-13395",
+  "arm": "clean",
+  "emdb_res": 3.84,
+  "entry_gb": 3100.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/13395/data/EMD-51670_particles/EMD-51670_particlestack.star",
+  "file_size_mb": 17.97,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job002/Movies/FoilHole_23841977_Data_23836981_23836983_20230923_220216_fractions.mrc",
+  "evidence": "_rlnMicrographName holds EPU names with YYYYMMDD_HHMMSS (20230923_220216 at the start, 20230924_013642 at 3 MB, 20230924_181734 at the end), even though _rlnImageName is a renumbered single stack (000001@EMD-51670_particlestack.mrcs). About 41.4k rows by size, matching 41,406 final particles; raw TIFF movies are deposited. The first-3 MB request failed once (HTTP 000) and succeeded on retry.",
+  "imagesets": [
+   {
+    "name": "Unaligned multi-frame movies of C. thermocellum UvrA in complex with DNA with an abasic site",
+    "category": "micrographs - multiframe",
+    "directory": "data/Movies",
+    "num_images_or_tilt_series": 8754,
+    "picked_particles_file_pattern": "data/EMD-51670_particles/EMD-51670_particlestack.star",
+    "picked_particles_directory": "data/EMD-51670_particles",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "TIFF",
+    "details": "Gain-corrected, unaligned multi-frame movies collected with Krios G3i microscope + K3 detector (superresolution mode, binned 2x with EPU) with 30 deg stage tilt. Voltage: 300 kV; spherical aberration: 2.7; dose per frame: ~1 e/A^2 (total dose: 41.01 e/A^2 fractionated over 40 frames). Defocus range "
+   },
+   {
+    "name": "Aligned particles of C. thermocellum UvrA in complex with DNA with an abasic site (basal conformation)",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/EMD-51670_particles",
+    "num_images_or_tilt_series": 41406,
+    "picked_particles_file_pattern": "data/EMD-51670_particles/EMD-51670_particlestack.star",
+    "picked_particles_directory": "data/EMD-51670_particles",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "MRCS",
+    "details": "Aligned particles with corresponding STAR file. Micrographs were initially binned 2x during Motion correction."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-13396",
+  "arm": "clean",
+  "emdb_res": 2.74,
+  "entry_gb": 2700.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/13396/data/EMD-51671_particles/EMD-51671_particlestack.star",
+  "file_size_mb": 87.4,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job003/Movies/230629_untilted/FoilHole_29663861_Data_29663501_29663503_20230629_122203_fractions.mrc",
+  "evidence": "_rlnMicrographName holds EPU names with YYYYMMDD_HHMMSS timestamps; the head is the untilted session (20230629_122203 onward, optics group 1) and the tail the tilted session (20230921_180746, optics group 2). _rlnImageName is a single merged stack (000001@EMD-51671_particlestack.mrcs), so order must come from the micrograph column. Only the EMD-51671 star was sampled, not EMD-51672; its size implies about 197k rows against 197,058 declared, and raw TIFF movies for both sessions are deposited.",
+  "imagesets": [
+   {
+    "name": "Unaligned multi-frame movies of C. thermocellum UvrA in complex with DNA with an abasic site and AMPPNP (untilted movies)",
+    "category": "micrographs - multiframe",
+    "directory": "data/Movies/230629_untilted",
+    "num_images_or_tilt_series": 6678,
+    "picked_particles_file_pattern": "data/EMD-5167*_particles/*.star",
+    "picked_particles_directory": "data/EMD-5167*_particles",
+    "micrographs_file_pattern": "data/Movies",
+    "data_format": "TIFF",
+    "details": "Gain-corrected, unaligned multi-frame movies collected with Krios G3i microscope + K3 detector (superresolution mode, binned 2x with EPU) with 0 deg stage tilt. Voltage: 300 kV; spherical aberration: 2.7; dose per frame: ~1 e/A^2 (total dose: 40.64 e/A^2 fractionated over 40 frames). Defocus range ("
+   },
+   {
+    "name": "Unaligned multi-frame movies of C. thermocellum UvrA in complex with DNA with an abasic site and AMPPNP (tilted movies)",
+    "category": "micrographs - multiframe",
+    "directory": "data/Movies/230921_tilted",
+    "num_images_or_tilt_series": 2994,
+    "picked_particles_file_pattern": "data/EMD-5167*_particles/*.star",
+    "picked_particles_directory": "data/EMD-5167*_particles",
+    "micrographs_file_pattern": "data/Movies",
+    "data_format": "TIFF",
+    "details": "Gain-corrected, unaligned multi-frame movies collected with Krios G3i microscope + K3 detector (superresolution mode, binned 2x with EPU) with 30 deg stage tilt. Voltage: 300 kV; spherical aberration: 2.7; dose per frame: ~1 e/A^2 (total dose: 40.49 e/A^2 fractionated over 40 frames). Defocus range "
+   },
+   {
+    "name": "Aligned particles of C. thermocellum UvrA in complex with DNA with an abasic site and AMPPNP (ATP-bound conformation 1)",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/EMD-51671_particles",
+    "num_images_or_tilt_series": 197058,
+    "picked_particles_file_pattern": "data/EMD-51671_particles/EMD-51671_particlestack.star",
+    "picked_particles_directory": "data/EMD-51671_particles",
+    "micrographs_file_pattern": "data/Movies",
+    "data_format": "MRCS",
+    "details": "Aligned particles with corresponding STAR file. Micrographs were initially binned 2x during Motion correction."
+   },
+   {
+    "name": "Aligned particles of C. thermocellum UvrA in complex with DNA with an abasic site and AMPPNP (ATP-bound conformation 2)",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/EMD-51672_particles",
+    "num_images_or_tilt_series": 195233,
+    "picked_particles_file_pattern": "data/EMD-51672_particles/EMD-51672_particlestack.star",
+    "picked_particles_directory": "data/EMD-51672_particles",
+    "micrographs_file_pattern": "data/Movies",
+    "data_format": "MRCS",
+    "details": "Aligned particles with corresponding STAR file. Micrographs were initially binned 2x during Motion correction."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-13397",
+  "arm": "clean",
+  "emdb_res": 3.14,
+  "entry_gb": 1200.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/13397/data/EMD-51673_particles/EMD-51673_particlestack.star",
+  "file_size_mb": 143.27,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job002/Movies/FoilHole_21914095_Data_21911105_21911107_20231121_220826_fractions.mrc",
+  "evidence": "_rlnMicrographName carries EPU timestamps (\u2026_20231121_220826 at the top, \u2026_20231122_110136 at the end) and the file is grouped by micrograph in roughly ascending time. Particles sit in one stack (NNNNNN@EMD-51673_particlestack.mrcs) with _rlnImageOriginalName pointing at the Polish/job022 shiny stacks. The last row is particle 346137, equal to the 346,137 listed aligned particles; 3,012 raw TIFF movies are deposited.",
+  "imagesets": [
+   {
+    "name": "Unaligned multi-frame movies of C. thermocellum UvrA in complex with DNA with a fluorescein modification",
+    "category": "micrographs - multiframe",
+    "directory": "data/Movies",
+    "num_images_or_tilt_series": 3012,
+    "picked_particles_file_pattern": "data/EMD-51673_particles/EMD-51673_particlestack.star",
+    "picked_particles_directory": "data/EMD-51673_particles",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "TIFF",
+    "details": "Gain-corrected, unaligned multi-frame movies collected with Krios G3i microscope + K3 detector (superresolution mode, binned 2x with EPU) with 30 deg stage tilt. Voltage: 300 kV; spherical aberration: 2.7; dose per frame: ~1 e/A^2 (total dose: 41.46 e/A^2 fractionated over 40 frames). Defocus range "
+   },
+   {
+    "name": "Aligned particles of C. thermocellum UvrA in complex with DNA with a fluorescein modification (basal conformation)",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/EMD-51673_particles",
+    "num_images_or_tilt_series": 346137,
+    "picked_particles_file_pattern": "data/EMD-51673_particles/EMD-51673_particlestack.star",
+    "picked_particles_directory": "data/EMD-51673_particles",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "MRCS",
+    "details": "Aligned particles with corresponding STAR file. Micrographs were initially binned 2x during Motion correction."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-13398",
+  "arm": "clean",
+  "emdb_res": 3.1,
+  "entry_gb": 2200.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/13398/data/EMD-51674_particles/EMD-51674_particlestack.star",
+  "file_size_mb": 52.3,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job002/Movies/FoilHole_13221478_Data_13218736_13218738_20230713_124150_fractions.mrc",
+  "evidence": "_rlnMicrographName and _rlnImageOriginalName (Polish/job045 shiny stacks) carry EPU names with date and time, 20230713_124150 in the first row and 20230714_201924 in the last row (126432@, matching the imageset count). Only the final conformation-1 particle set is deposited.",
+  "imagesets": [
+   {
+    "name": "Unaligned multi-frame movies of C. thermocellum UvrA in complex with DNA with a fluorescein modification and AMPPNP",
+    "category": "micrographs - multiframe",
+    "directory": "data/Movies",
+    "num_images_or_tilt_series": 10348,
+    "picked_particles_file_pattern": "data/EMD-51674_particles/EMD-51674_particlestack.star",
+    "picked_particles_directory": "data/EMD-51674_particles",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "TIFF",
+    "details": "Gain-corrected, unaligned multi-frame movies collected with Krios G3i microscope + K3 detector (superresolution mode, binned 2x with EPU) with 0 + 30 deg stage tilt. Voltage: 300 kV; spherical aberration: 2.7; dose per frame: ~1 e/A^2 (total dose: 40.54 e/A^2 fractionated over 40 frames). Defocus ra"
+   },
+   {
+    "name": "Aligned particles of C. thermocellum UvrA in complex with DNA with a fluorescein modification and AMPPNP (ATP-bound conformation 1)",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/EMD-51674_particles",
+    "num_images_or_tilt_series": 126432,
+    "picked_particles_file_pattern": "data/EMD-51674_particles/EMD-51674_particlestack.star",
+    "picked_particles_directory": "data/EMD-51674_particles",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "MRCS",
+    "details": "Aligned particles with corresponding STAR file. Micrographs were initially binned 2x during Motion correction."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-13399",
+  "arm": "clean",
+  "emdb_res": 4.81,
+  "entry_gb": 2100.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/13399/data/EMD-51675_particles/EMD-51675_particlestack.star",
+  "file_size_mb": 14.4,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job002/Movies/FoilHole_26423122_Data_26412534_26412536_20231125_222014_fractions.mrc",
+  "evidence": "_rlnMicrographName carries EPU names with date and time (first 20231125_222014, last row 20231127_022414), and rows run in time order in the sample. Last row is 033116@EMD-51675_particlestack.mrcs, matching the 33,116 declared polished particles of the basal conformation; raw movies are deposited.",
+  "imagesets": [
+   {
+    "name": "Unaligned multi-frame movies of C. thermocellum UvrA (K647A) in complex with DNA with a fluorescein modification",
+    "category": "micrographs - multiframe",
+    "directory": "data/Movies",
+    "num_images_or_tilt_series": 6070,
+    "picked_particles_file_pattern": "data/EMD-51675_particles/EMD-51675_particlestack.star",
+    "picked_particles_directory": "data/EMD-51675_particles",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "TIFF",
+    "details": "Gain-corrected, unaligned multi-frame movies collected with Krios G3i microscope + K3 detector (superresolution mode, binned 2x with EPU) with 30 deg stage tilt. Voltage: 300 kV; spherical aberration: 2.7; dose per frame: ~1 e/A^2 (total dose: 41.38 e/A^2 fractionated over 40 frames). Defocus range "
+   },
+   {
+    "name": "Aligned particles of C. thermocellum UvrA (K647A) in complex with DNA with a fluorescein modification (basal conformation)",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/EMD-51675_particles",
+    "num_images_or_tilt_series": 33116,
+    "picked_particles_file_pattern": "data/EMD-51675_particles/EMD-51675_particlestack.star",
+    "picked_particles_directory": "data/EMD-51675_particles",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "MRCS",
+    "details": "Aligned particles with corresponding STAR file. Micrographs were initially binned 2x during Motion correction."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-13400",
+  "arm": "clean",
+  "emdb_res": 3.87,
+  "entry_gb": 1400.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/13400/data/EMD-51676_particles/EMD-51676_particlestack.star",
+  "file_size_mb": 32.05,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job002/Movies/FoilHole_21638600_Data_21638196_21638198_20230921_213112_fractions.mrc",
+  "evidence": "_rlnMicrographName holds EPU names with full timestamps (FoilHole_21638600_..._20230921_213112 in the first rows, FoilHole_21662579_..._20230922_070509 in the last). Last _rlnImageName is 073852@, matching the declared 73,852 polished particles, and the movies are deposited.",
+  "imagesets": [
+   {
+    "name": "Unaligned multi-frame movies of C. thermocellum UvrA in complex with DNA with a fluorescein modification and ADP",
+    "category": "micrographs - multiframe",
+    "directory": "data/Movies",
+    "num_images_or_tilt_series": 4106,
+    "picked_particles_file_pattern": "data/EMD-51676_particles/EMD-51676_particlestack.star",
+    "picked_particles_directory": "data/EMD-51676_particles",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "TIFF",
+    "details": "Gain-corrected, unaligned multi-frame movies collected with Krios G3i microscope + K3 detector (superresolution mode, binned 2x with EPU) with 30 deg stage tilt. Voltage: 300 kV; spherical aberration: 2.7; dose per frame: ~1 e/A^2 (total dose: 40.49 e/A^2 fractionated over 40 frames). Defocus range "
+   },
+   {
+    "name": "Aligned particles of C. thermocellum UvrA in complex with DNA with a fluorescein modification and ADP (basal conformation)",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/EMD-51676_particles",
+    "num_images_or_tilt_series": 73852,
+    "picked_particles_file_pattern": "data/EMD-51676_particles/EMD-51676_particlestack.star",
+    "picked_particles_directory": "data/EMD-51676_particles",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "MRCS",
+    "details": "Aligned particles with corresponding STAR file. Micrographs were initially binned 2x during Motion correction."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-13401",
+  "arm": "clean",
+  "emdb_res": 2.97,
+  "entry_gb": 3600.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/13401/data/EMD-51677_particles/EMD-51677_particlestack.star",
+  "file_size_mb": 54.8,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job003/Movies/230413_untilted/FoilHole_14251102_Data_14249226_14249228_20230413_151317_fractions.mrc",
+  "evidence": "_rlnMicrographName holds EPU names with YYYYMMDD_HHMMSS (untilted 20230413_151317 at the start, tilted 20230414_125131 at the tail). Sampled the EMD-51677 consensus star only; its last row is 123699@EMD-51677_particlestack.mrcs, matching 123,699, and the EMD-51690 focused star (136,850) was not sampled. Raw untilted and tilted movies are deposited.",
+  "imagesets": [
+   {
+    "name": "Unaligned multi-frame movies of C. thermocellum UvrA-UvrB in complex with DNA with a fluorescein modification and AMPPNP (untilted movies)",
+    "category": "micrographs - multiframe",
+    "directory": "data/Movies/230413_untilted",
+    "num_images_or_tilt_series": 3369,
+    "picked_particles_file_pattern": "data/EMD-516*_particles/EMD-516*_particlestack.star",
+    "picked_particles_directory": "data/EMD-516*_particles",
+    "micrographs_file_pattern": "data/Movies",
+    "data_format": "TIFF",
+    "details": "Gain-corrected, unaligned multi-frame movies collected with Krios G3i microscope + K3 detector (superresolution mode, binned 2x with EPU) with 0 deg stage tilt. Voltage: 300 kV; spherical aberration: 2.7; dose per frame: ~1 e/A^2 (total dose: 40.73 e/A^2 fractionated over 40 frames). Defocus range ("
+   },
+   {
+    "name": "Unaligned multi-frame movies of C. thermocellum UvrA-UvrB in complex with DNA with a fluorescein modification and AMPPNP (tilted movies)",
+    "category": "micrographs - multiframe",
+    "directory": "data/Movies/230413_tilted",
+    "num_images_or_tilt_series": 6326,
+    "picked_particles_file_pattern": "data/EMD-516*_particles/EMD-516*_particlestack.star",
+    "picked_particles_directory": "data/EMD-516*_particles",
+    "micrographs_file_pattern": "data/Movies",
+    "data_format": "TIFF",
+    "details": "Gain-corrected, unaligned multi-frame movies collected with Krios G3i microscope + K3 detector (superresolution mode, binned 2x with EPU) with 30 deg stage tilt. Voltage: 300 kV; spherical aberration: 2.7; dose per frame: ~1 e/A^2 (total dose: 40.73 e/A^2 fractionated over 40 frames). Defocus range "
+   },
+   {
+    "name": "Aligned particles of C. thermocellum UvrA-UvrB in complex with DNA with a fluorescein modification and AMPPNP (consensus map)",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/EMD-51677_particles",
+    "num_images_or_tilt_series": 123699,
+    "picked_particles_file_pattern": "data/EMD-51677_particles/EMD-51677_particlestack.star",
+    "picked_particles_directory": "data/EMD-51677_particles",
+    "micrographs_file_pattern": "data/Movies",
+    "data_format": "MRCS",
+    "details": "Aligned particles with corresponding STAR file. Micrographs were initially binned 2x during Motion correction."
+   },
+   {
+    "name": "Aligned particles of C. thermocellum UvrA-UvrB in complex with DNA with a fluorescein modification and AMPPNP (focused map)",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/EMD-51690_particles",
+    "num_images_or_tilt_series": 136850,
+    "picked_particles_file_pattern": "data/EMD-51690_particles/EMD-51690_particlestack.star",
+    "picked_particles_directory": "data/EMD-51690_particles",
+    "micrographs_file_pattern": "data/Movies",
+    "data_format": "MRCS",
+    "details": "Aligned particles with corresponding STAR file. Micrographs were initially binned 2x during Motion correction."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-13402",
+  "arm": "clean",
+  "emdb_res": 3.63,
+  "entry_gb": 1100.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/13402/data/EMD-51678_particles/EMD-51678_particlestack.star",
+  "file_size_mb": 61.73,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job002/Movies/FoilHole_23100922_Data_23099790_23099792_20231122_213100_fractions.mrc",
+  "evidence": "_rlnMicrographName holds EPU names with YYYYMMDD_HHMMSS timestamps (20231122_213100 at the head, 20231123_105615 at the tail), and the sampled rows run in time order. Last row is image 142237 of the single restacked .mrcs, matching the stated final set for EMD-51678; 3081 raw TIFF movies are deposited.",
+  "imagesets": [
+   {
+    "name": "Unaligned multi-frame movies of C. thermocellum UvrA (K39A) in complex with DNA with a fluorescein modification and AMPPNP",
+    "category": "micrographs - multiframe",
+    "directory": "data/Movies",
+    "num_images_or_tilt_series": 3081,
+    "picked_particles_file_pattern": "data/EMD-51678_particles/EMD-51678_particlestack.star",
+    "picked_particles_directory": "data/EMD-51678_particles",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "TIFF",
+    "details": "Gain-corrected, unaligned multi-frame movies collected with Krios G3i microscope + K3 detector (superresolution mode, binned 2x with EPU) with 30 deg stage tilt. Voltage: 300 kV; spherical aberration: 2.7; dose per frame: ~1 e/A^2 (total dose: 41.64 e/A^2 fractionated over 40 frames). Defocus range "
+   },
+   {
+    "name": "Aligned particles of C. thermocellum UvrA (K39A) in complex with DNA with a fluorescein modification and AMPPNP (basal conformation)",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/EMD-51678_particles",
+    "num_images_or_tilt_series": 142237,
+    "picked_particles_file_pattern": "data/EMD-51678_particles/EMD-51678_particlestack.star",
+    "picked_particles_directory": "data/EMD-51678_particles",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "MRCS",
+    "details": "Aligned particles with corresponding STAR file. Micrographs were initially binned 2x during Motion correction."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-13465",
+  "arm": "clean",
+  "emdb_res": 3.05,
+  "entry_gb": 3200.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/13465/data/EMD-15231_particles/EMD-15231_particlestack.star",
+  "file_size_mb": 53.61,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job002/Movies/FoilHole_21566260_Data_21565825_21565827_20211021_101459_fractions.mrc",
+  "evidence": "_rlnMicrographName holds EPU names with YYYYMMDD_HHMMSS (20211021_101459 at the start, 20211021_195007 at the end; rows are only roughly time-ordered, e.g. 101459 precedes 101328), while _rlnImageName is a renumbered single stack. Only the EMD-15231 star was sampled (about 122.9k rows by size, matching 122,950); the three other per-map stars (EMD-15267, 15308, 16164) were not fetched, and all four are final per-map sets; raw TIFF movies are deposited.",
+  "imagesets": [
+   {
+    "name": "Unaligned multi-frame movies of RecF-RecO-RecR-DNA from Thermus thermophilus",
+    "category": "micrographs - multiframe",
+    "directory": "data/Movies",
+    "num_images_or_tilt_series": 7217,
+    "picked_particles_file_pattern": "data/EMD-*/EMD-*_particlestack.star",
+    "picked_particles_directory": "data/EMD-*",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "TIFF",
+    "details": "Gain-corrected, unaligned multi-frame movies collected with Krios G3i microscope + K3 detector (superresolution mode, binned 2x with EPU). Voltage: 300 kV; spherical aberration: 2.7; dose per frame: ~1 e/A^2 (total dose: 41.71 e/A^2 fractionated over 40 frames). Defocus range (nominal): -2.7, -2.4, "
+   },
+   {
+    "name": "Aligned particles of RecF-DNA from Thermus thermophilus",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/EMD-15231_particles",
+    "num_images_or_tilt_series": 122950,
+    "picked_particles_file_pattern": "data/EMD-15231_particles/EMD-15231_particlestack.star",
+    "picked_particles_directory": "data/EMD-15231_particles",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "MRCS",
+    "details": "Aligned particles with corresponding STAR file. Micrographs were initially binned 2x during Motion correction."
+   },
+   {
+    "name": "Aligned particles of RecF-RecR-DNA from Thermus thermophilus",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/EMD-15267_particles",
+    "num_images_or_tilt_series": 318235,
+    "picked_particles_file_pattern": "data/EMD-15267_particles/EMD-15267_particlestack.star",
+    "picked_particles_directory": "data/EMD-15267_particles",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "MRCS",
+    "details": "Aligned particles with corresponding STAR file. Micrographs were initially binned 2x during Motion correction."
+   },
+   {
+    "name": "Aligned particles of RecO-RecR-DNA from Thermus thermophilus",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/EMD-15308_particles",
+    "num_images_or_tilt_series": 52241,
+    "picked_particles_file_pattern": "data/EMD-15308_particles/EMD-15308_particlestack.star",
+    "picked_particles_directory": "data/EMD-15308_particles",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "MRCS",
+    "details": "Aligned particles with corresponding STAR file. Micrographs were initially binned 2x during Motion correction."
+   },
+   {
+    "name": "Aligned particles of RecF-RecO-RecR-DNA from Thermus thermophilus",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/EMD-16164_particles",
+    "num_images_or_tilt_series": 52241,
+    "picked_particles_file_pattern": "data/EMD-16164_particles/EMD-16164_particlestack.star",
+    "picked_particles_directory": "data/EMD-16164_particles",
+    "micrographs_file_pattern": "data/Movies/*.tiff",
+    "data_format": "MRCS",
+    "details": "Aligned particles with corresponding STAR file. Micrographs were initially binned 2x during Motion correction."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-13507",
+  "arm": "clean",
+  "emdb_res": 3.19,
+  "entry_gb": 28100.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/13507/data/EMD-53910_MICAL1-NADP_complex/MICAL1-RED-16sep24_cm01_J53.star",
+  "file_size_mb": 57.4,
+  "software": "cryosparc",
+  "micrograph_name_example": "J2/motioncorrected/000001133390444833556_FoilHole_19065451_Data_16413657_46_20240918_043739_fractions_patch_aligned_doseweighted.mrc",
+  "evidence": "Mixed result, and the verdict applies to only one of the two particle sets. The NADP-complex star (J53, first 1 MB, 2,823 rows) has _rlnMicrographName with EPU YYYYMMDD_HHMMSS timestamps behind a cryoSPARC uid prefix, so it is recoverable; its size implies about 178k rows against 178,284 declared. The apo star is not recoverable from the star alone: the declared MICAL1_cm01_12feb24_J119.star returns 404, the directory holds MICAL1_cm01_12feb24_J184.star (43.2 MB, first 3 MB, 15,193 rows) instead, and it has no micrograph column, only _rlnImageName as 000001@MICAL1_cm01_12feb24_J184.mrcs; its size implies about 219k rows against 354,014 declared. Both are cryoSPARC exports in RELION star format, and raw TIFF movies are deposited for both.",
+  "imagesets": [
+   {
+    "name": "Unaligned multi-frame moves of full length MICAL1 (EMD-57431)",
+    "category": "micrographs - multiframe",
+    "directory": "data/EMD-57431_MICAL1/movies",
+    "num_images_or_tilt_series": 28443,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/EMD-57431_MICAL1/movies/*/movies/*.tiff",
+    "data_format": "TIFF",
+    "details": "Full set of movies collected to produce single particle reconstruction of MICAL1 (EMD-57431)"
+   },
+   {
+    "name": "Final particle stack of MICAL1 reconstruction (EMD-57431)",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data/EMD-57431_MICAL1",
+    "num_images_or_tilt_series": 354014,
+    "picked_particles_file_pattern": "data/EMD-57431_MICAL1/MICAL1_cm01_12feb24_J119.star",
+    "picked_particles_directory": "data/EMD-57431_MICAL1/MICAL1_cm01_12feb24_J119.mrcs",
+    "micrographs_file_pattern": "",
+    "data_format": "MRCS",
+    "details": "Final particle set with the alignments of the final reconstruction of MICAL1 (EMD-57431)"
+   },
+   {
+    "name": "Unaligned multi-frame moves of full length MICAL1 in complex with NADP(H)  (EMD-57432)",
+    "category": "micrographs - multiframe",
+    "directory": "data/EMD-53910_MICAL1-NADP_complex/movies-red/movies",
+    "num_images_or_tilt_series": 29427,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "data/EMD-53910_MICAL1-NADP_complex/movies-red/movies/*.tiff",
+    "data_format": "TIFF",
+    "details": "Full set of movies collected to produce single particle reconstruction of MICAL1 in complex with NADP(H)  (EMD-57432)"
+   },
+   {
+    "name": "Final particle stack of MICAL1 reconstruction in complex with NADP(H)  (EMD-57432)",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data/EMD-53910_MICAL1-NADP_complex",
+    "num_images_or_tilt_series": 178284,
+    "picked_particles_file_pattern": "data/EMD-53910_MICAL1-NADP_complex/MICAL1-RED-16sep24_cm01_J53.star",
+    "picked_particles_directory": "data/EMD-53910_MICAL1-NADP_complex/MICAL1-RED-16sep24_cm01_J53.mrcs",
+    "micrographs_file_pattern": "",
+    "data_format": "MRCS",
+    "details": "Final particle set with the alignments of the final reconstruction of MICAL1 in complex with NADP(H)  (EMD-57432)"
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-13549",
+  "arm": "clean",
+  "emdb_res": 2.54,
+  "entry_gb": 33200.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/13549/data/particle_stacks/job189_run_data_filtered_deepclassposes.star",
+  "file_size_mb": 3368.46,
+  "software": "relion",
+  "micrograph_name_example": "MotionCorr/job005/raw_movies/8bp/frames/FoilHole_9735558_Data_9723265_9723267_20230509_184501_EER.mrc",
+  "evidence": "Only the 13-dataset job189 star was sampled (not job149), and the 4 MB sample covers about 0.1% of a 3.5 GB file. _rlnMicrographName carries EPU timestamps and the dataset folder (raw_movies/8bp/\u2026_20230509_184501 at the head, raw_movies/13bp/\u2026_20230511_005639 at the tail), so order is recoverable within each of the 13 datasets, which are separate collections with 13 optics groups. Rows also carry the cryoSPARC origin (_ucsfImageOriginalPath J115/extract/\u2026) and a _ConformationalLabel; size / ~1205 bytes per row gives about 2.93M rows against 2,904,834 listed, a filtered, jointly polished set, and raw EER movies are deposited for all 13 datasets.",
+  "imagesets": [
+   {
+    "name": "Unaligned multiframe micrographs of dCas9 in complex with sgRNA and target DNA bearing 2 bp extension",
+    "category": "micrographs - multiframe",
+    "directory": "data/movies/2bp",
+    "num_images_or_tilt_series": 7100,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "",
+    "data_format": "EER",
+    "details": "Raw, unaligned movies of dCas9 complexes with 2 bp extension."
+   },
+   {
+    "name": "Unaligned multiframe micrographs of dCas9 in complex with sgRNA and target DNA bearing 3 bp extension",
+    "category": "micrographs - multiframe",
+    "directory": "data/movies/3bp",
+    "num_images_or_tilt_series": 4563,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "",
+    "data_format": "EER",
+    "details": "Raw, unaligned movies of dCas9 complexes with 3 bp extension."
+   },
+   {
+    "name": "Unaligned multiframe micrographs of dCas9 in complex with sgRNA and target DNA bearing 4 bp extension",
+    "category": "micrographs - multiframe",
+    "directory": "data/movies/4bp",
+    "num_images_or_tilt_series": 5836,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "",
+    "data_format": "EER",
+    "details": "Raw, unaligned movies of dCas9 complexes with 4 bp extension."
+   },
+   {
+    "name": "Unaligned multiframe micrographs of dCas9 in complex with sgRNA and target DNA bearing 5 bp extension",
+    "category": "micrographs - multiframe",
+    "directory": "data/movies/5bp",
+    "num_images_or_tilt_series": 4682,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "",
+    "data_format": "EER",
+    "details": "Raw, unaligned movies of dCas9 complexes with 5 bp extension."
+   },
+   {
+    "name": "Unaligned multiframe micrographs of dCas9 in complex with sgRNA and target DNA bearing 6 bp extension",
+    "category": "micrographs - multiframe",
+    "directory": "data/movies/6bp",
+    "num_images_or_tilt_series": 6073,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "",
+    "data_format": "EER",
+    "details": "Raw, unaligned movies of dCas9 complexes with 6 bp extension."
+   },
+   {
+    "name": "Unaligned multiframe micrographs of dCas9 in complex with sgRNA and target DNA bearing 7 bp extension",
+    "category": "micrographs - multiframe",
+    "directory": "data/movies/7bp",
+    "num_images_or_tilt_series": 5357,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "",
+    "data_format": "EER",
+    "details": "Raw, unaligned movies of dCas9 complexes with 7 bp extension."
+   },
+   {
+    "name": "Unaligned multiframe micrographs of dCas9 in complex with sgRNA and target DNA bearing 8 bp extension",
+    "category": "micrographs - multiframe",
+    "directory": "data/movies/8bp",
+    "num_images_or_tilt_series": 5137,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "",
+    "data_format": "EER",
+    "details": "Raw, unaligned movies of dCas9 complexes with 8 bp extension."
+   },
+   {
+    "name": "Unaligned multiframe micrographs of dCas9 in complex with sgRNA and target DNA bearing 9 bp extension",
+    "category": "micrographs - multiframe",
+    "directory": "data/movies/9bp",
+    "num_images_or_tilt_series": 5308,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "",
+    "data_format": "EER",
+    "details": "Raw, unaligned movies of dCas9 complexes with 9 bp extension."
+   },
+   {
+    "name": "Unaligned multiframe micrographs of dCas9 in complex with sgRNA and target DNA bearing 10 bp extension",
+    "category": "micrographs - multiframe",
+    "directory": "data/movies/10bp",
+    "num_images_or_tilt_series": 6048,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "",
+    "data_format": "EER",
+    "details": "Raw, unaligned movies of dCas9 complexes with 10 bp extension."
+   },
+   {
+    "name": "Unaligned multiframe micrographs of dCas9 in complex with sgRNA and target DNA bearing 11 bp extension",
+    "category": "micrographs - multiframe",
+    "directory": "data/movies/11bp",
+    "num_images_or_tilt_series": 5019,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "",
+    "data_format": "EER",
+    "details": "Raw, unaligned movies of dCas9 complexes with 11 bp extension."
+   },
+   {
+    "name": "Unaligned multiframe micrographs of dCas9 in complex with sgRNA and target DNA bearing 12 bp extension",
+    "category": "micrographs - multiframe",
+    "directory": "data/movies/12bp",
+    "num_images_or_tilt_series": 4949,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "",
+    "data_format": "EER",
+    "details": "Raw, unaligned movies of dCas9 complexes with 12 bp extension."
+   },
+   {
+    "name": "Unaligned multiframe micrographs of dCas9 in complex with sgRNA and target DNA bearing 13 bp extension",
+    "category": "micrographs - multiframe",
+    "directory": "data/movies/13bp",
+    "num_images_or_tilt_series": 5474,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "",
+    "data_format": "EER",
+    "details": "Raw, unaligned movies of dCas9 complexes with 13 bp extension."
+   },
+   {
+    "name": "Unaligned multiframe micrographs of dCas9 in complex with sgRNA and target DNA bearing 14 bp extension",
+    "category": "micrographs - multiframe",
+    "directory": "data/movies/14bp",
+    "num_images_or_tilt_series": 5507,
+    "picked_particles_file_pattern": "",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "",
+    "data_format": "EER",
+    "details": "Raw, unaligned movies of dCas9 complexes with 14 bp extension."
+   },
+   {
+    "name": "Jointly-polished particles with DNA extension lengths from 2-14 bp",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/particle_stacks/Polish/job188",
+    "num_images_or_tilt_series": 2904834,
+    "picked_particles_file_pattern": "data/particle_stacks/job189_run_data_filtered_deepclassposes.star",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "",
+    "data_format": "MRCS",
+    "details": "Filtered particles from all 13 datasets, refined and jointly-polished. Other job189*.star files reference curated or subsampled subsets (see particle_stacks/README.md)."
+   },
+   {
+    "name": "Jointly-polished particles with 2 bp, 8 bp, and 14 bp DNA extension lengths",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/particle_stacks/Polish/job148",
+    "num_images_or_tilt_series": 811374,
+    "picked_particles_file_pattern": "data/particle_stacks/job149_run_data_filtered_deepclassposes.star",
+    "picked_particles_directory": "",
+    "micrographs_file_pattern": "",
+    "data_format": "MRCS",
+    "details": "Filtered particles from 2 bp, 8 bp, and 14 bp datasets, refined and jointly-polished. Other job149*.star files reference curated or subsampled subsets (see particle_stacks/README.md)."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-13621",
+  "arm": "realistic",
+  "emdb_res": 2.03,
+  "entry_gb": 8900.0,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/13621/data/time_resolved_GS_particle_stack/J146.star",
+  "file_size_mb": 929.6,
+  "software": "cryosparc (exported as RELION star)",
+  "micrograph_name_example": "J137/imported/000002658089173300564_FoilHole_26790040_Data_26791075_26791077_20221026_171232_aligned_DW.mrc",
+  "evidence": "J146.star (57s dataset) has _rlnMicrographName and per-micrograph _rlnImageName stacks with cryoSPARC-uid-prefixed EPU names carrying date and time (20221026_155835 through 20221027_065541 seen); rows are sorted by the random uid prefix, so a re-sort on the timestamp is needed. These are unaligned template picks (3.2M in this set, about 560 per micrograph), not a refined set, and no micrographs or movies are listed in the imagesets; only J146 of the several per-timepoint star files was sampled.",
+  "imagesets": [
+   {
+    "name": "Template picked particles from the 57s turnover dataset of human glutamine synthetase",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data/time_resolved_GS_particle_stack/J146",
+    "num_images_or_tilt_series": 3224670,
+    "picked_particles_file_pattern": "data/time_resolved_GS_particle_stack/J146.star",
+    "picked_particles_directory": "data/time_resolved_GS_particle_stack/J146/extract/*_aligned_DW_particles.mrc",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle positions are noted in the .star file. The data are picked/extracted particle positions from 5482 micrographs. These particles were template picked and have not be aligned in 2D or 3D."
+   },
+   {
+    "name": "Template picked particles from the 239s turnover dataset of human glutamine synthetase",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data/time_resolved_GS_particle_stack/J147",
+    "num_images_or_tilt_series": 3250902,
+    "picked_particles_file_pattern": "data/time_resolved_GS_particle_stack/J147.star",
+    "picked_particles_directory": "data/time_resolved_GS_particle_stack/J147/extract/*_aligned_DW_particles.mrc",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle positions are noted in the .star file. The data are picked/extracted particle positions from 5872 micrographs. These particles were template picked and have not be aligned in 2D or 3D."
+   },
+   {
+    "name": "Template picked particles from the 99s turnover dataset of human glutamine synthetase",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data/time_resolved_GS_particle_stack/J161",
+    "num_images_or_tilt_series": 1626169,
+    "picked_particles_file_pattern": "data/time_resolved_GS_particle_stack/J161.star",
+    "picked_particles_directory": "data/time_resolved_GS_particle_stack/J161/extract/*_aligned_DW_particles.mrc",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle positions are noted in the .star file. The data are picked/extracted particle positions from 2947 micrographs. These particles were template picked and have not be aligned in 2D or 3D."
+   },
+   {
+    "name": "Template picked particles from the 122s turnover dataset of human glutamine synthetase",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data/time_resolved_GS_particle_stack/J162",
+    "num_images_or_tilt_series": 571230,
+    "picked_particles_file_pattern": "data/time_resolved_GS_particle_stack/J162.star",
+    "picked_particles_directory": "data/time_resolved_GS_particle_stack/J162/extract/*_aligned_DW_particles.mrc",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle positions are noted in the .star file. The data are picked/extracted particle positions from 1029 micrographs. These particles were template picked and have not be aligned in 2D or 3D."
+   },
+   {
+    "name": "Template picked particles from the 517s turnover dataset of human glutamine synthetase",
+    "category": "picked particles - multiframe - processed",
+    "directory": "data/time_resolved_GS_particle_stack/J163",
+    "num_images_or_tilt_series": 687806,
+    "picked_particles_file_pattern": "data/time_resolved_GS_particle_stack/J163.star",
+    "picked_particles_directory": "data/time_resolved_GS_particle_stack/J163/extract/*_aligned_DW_particles.mrc",
+    "micrographs_file_pattern": "",
+    "data_format": "MRC",
+    "details": "Particle positions are noted in the .star file. The data are picked/extracted particle positions from 1195 micrographs. These particles were template picked and have not be aligned in 2D or 3D."
+   }
+  ]
+ },
+ {
+  "id": "EMPIAR-14145",
+  "arm": "unknown",
+  "emdb_res": 3.0,
+  "entry_gb": 15.4,
+  "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/14145/data/GPCR/Beta2AR_Gcomplex.star",
+  "file_size_mb": 23.6,
+  "software": "cryosparc (exported to RELION star)",
+  "micrograph_name_example": "J24/imported/000016744839624223756_b2ATP_Au200_20231020_000836_fractions_DW.mrc",
+  "evidence": "Sampled the Beta2AR-G star only (mastigonome and spliceosome stars not sampled). _rlnMicrographName carries YYYYMMDD_HHMMSS after a random cryoSPARC uid (20231020_000836, 20231019_220313), so particles can be sorted by time although rows are in uid order; images are restacked into downsample/batch_000000..batch_000099 x 1000, consistent with the stated 100,000. Only downsampled particle stacks are deposited, and the round count plus single class number suggest a curated subset but the file does not say whether it is the final refined set.",
+  "imagesets": [
+   {
+    "name": "Particles stacks for Beta2AR-G complex",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/GPCR",
+    "num_images_or_tilt_series": 100000,
+    "picked_particles_file_pattern": "data/GPCR/Beta2AR_Gcomplex.star",
+    "picked_particles_directory": "data/GPCR/downsample",
+    "micrographs_file_pattern": "data/GPCR/downsample/batch_000000_downsample.mrc",
+    "data_format": "MRC",
+    "details": "Particles with CTF information written in standard .star format"
+   },
+   {
+    "name": "Particles stacks for mastigonome",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/mastigonome",
+    "num_images_or_tilt_series": 168000,
+    "picked_particles_file_pattern": "data/mastigonome/Mst_b128.star",
+    "picked_particles_directory": "data/mastigonome/downsample",
+    "micrographs_file_pattern": "data/mastigonome/downsample/batch_000000_downsample.mrc",
+    "data_format": "MRC",
+    "details": "Particles with CTF information written in standard .star format"
+   },
+   {
+    "name": "Particles stacks for Bact spliceosome",
+    "category": "picked particles - single frame - processed",
+    "directory": "data/spliceosome",
+    "num_images_or_tilt_series": 19310,
+    "picked_particles_file_pattern": "data/spliceosome/spliceosome.star",
+    "picked_particles_directory": "data/spliceosome/downsample",
+    "micrographs_file_pattern": "data/spliceosome/downsample/batch_000000_downsample.mrc",
+    "data_format": "MRC",
+    "details": "Particles with CTF information written in standard .star format"
+   }
+  ]
+ }
+]

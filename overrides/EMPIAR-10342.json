@@ -1,0 +1,6 @@
+{
+ "comment": "Shard 2. Three sessions with two naming schemes: SerialEM-style MonDD_HH.MM.SS without a year (30Aug and 07Sep sessions) and EPU YYYYMMDD_HHMMSS (11Sep session). One regex covers both; default_year (tools/build_manifest_shard2.py only) dates the names without a year to 2019, taken from the 2019 dates in the EPU names and the Movies/1908xx, 1909xx directory names.",
+ "sort_regex": "(?:(?P<b>Aug|Sep)(?P<d>\\d\\d)_(?P<H>\\d\\d)\\.(?P<M>\\d\\d)\\.(?P<S>\\d\\d)|(?P<ymd>2019\\d{4})_(?P<hms>\\d{6}))",
+ "sort_key_type": "date_time_other",
+ "default_year": 2019
+}

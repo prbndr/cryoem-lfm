@@ -1,0 +1,6 @@
+{
+ "comment": "Deposit is one restacked .mrcs with nz equal to the star row count; the star still points at per-micrograph Extract stacks that are not deposited. Row order mapping is an assumption.",
+ "single_stack_row_order": "particles/GG7-2_refined-particles.mrcs",
+ "sort_regex": "_(?P<i1>\\d{3})\\.mrc$",
+ "sort_key_type": "running_index"
+}

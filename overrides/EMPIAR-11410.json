@@ -1,0 +1,5 @@
+{
+ "comment": "Micrograph names are <YYMMDD>_aqp2_<running index>.mrcs: session date plus a running movie index, no time of day. time_span_hours therefore counts whole days between sessions only.",
+ "sort_regex": "^(?P<ymd6>\\d{6})_aqp2_(?P<i1>\\d+)",
+ "sort_key_type": "running_index"
+}

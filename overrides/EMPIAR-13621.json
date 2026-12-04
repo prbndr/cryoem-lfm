@@ -1,0 +1,14 @@
+{
+ "comment": "Shard 2. The 930 MB star (J146, 57 s dataset) was not downloaded whole. Its rows are sorted by stack name, so the row blocks of the earliest micrographs (by EPU timestamp in the stack names from one directory listing of J146/extract/) were fetched by range request and written to a local subset star. Needs tools/build_manifest_shard2.py for local_particle_file and sparse_subset.",
+ "local_particle_file": "J146_earliest_micrographs_subset.star",
+ "path_prefix_map": [["J146/J146/extract/", "time_resolved_GS_particle_stack/J146/extract/"]],
+ "sparse_subset": {
+  "declared_total_particles": 3224670,
+  "declared_total_source": "EMPIAR imageset num_images_or_tilt_series for data/time_resolved_GS_particle_stack/J146",
+  "n_micrographs": 5682,
+  "first_timestamp": "2022-10-26T15:31:32",
+  "last_timestamp": "2022-10-27T10:20:59",
+  "time_span_hours": 18.824,
+  "n_sessions": 2
+ }
+}

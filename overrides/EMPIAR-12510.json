@@ -1,0 +1,17 @@
+{
+ "sort_regex": "^(?P<y>\\d\\d)(?P<b>[A-Za-z]{3})(?P<d>\\d\\d)_KHDK_AD_(?P<i1>\\d+)_(?P<i2>\\d{4})_X[+-]\\d+Y[+-]\\d+-(?P<i3>\\d+)\\.mrc$",
+ "sort_key_type": "running_index",
+ "path_prefix_map": [
+  [
+   "Polish/job101/Frames/",
+   "PolishedParticles/"
+  ]
+ ],
+ "comment": "SerialEM names 22Nov29_KHDK_AD_<group>_<shot>_X..Y..-<n>: one date for all 8105 micrographs, 42 groups (188 to 251), shot index restarts at 1 in each group (max 252). Order is (group, shot index); that the group number rises with acquisition time is assumed, there is no clock time in the names. Stacks assumed flat in data/PolishedParticles/. Deposited file names have a space where the star has '+' (seen in the first 14 KB of the data/PolishedParticles/ listing).",
+ "path_regex_sub": [
+  [
+   "\\+",
+   " "
+  ]
+ ]
+}

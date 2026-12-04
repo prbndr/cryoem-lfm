@@ -1,0 +1,4 @@
+{
+ "single_stack_row_order": "final_particle_stack/EMDB_4578_final_particle_stack.mrcs",
+ "comment": "The star points at per-micrograph Extract/job544 stacks that are not deposited; data/final_particle_stack/ holds only the star and one 55G restack. Slice i is assumed to be star row i."
+}

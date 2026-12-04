@@ -1,0 +1,5 @@
+{
+ "comment": "Seven merged sessions with different prefixes; names are <session>_<hole index>_<shot index>. Only three sessions carry a date (20190413, 20190418, 20190426); the Collection_, Collection_Grid7/8_ and Collection_lowdefocus_ sessions have none, so the cross-session order is the lexical order of the session prefix (same as the star row order), NOT a verified acquisition order. Within a session the order is hole index then shot index.",
+ "sort_regex": "^(?P<s1>.*?)_(?P<i2>\\d+)(?:-(?P<i3>\\d+))?_(?P<i4>\\d{4})(?:_aligned_mic)?\\.mrc$",
+ "sort_key_type": "running_index"
+}

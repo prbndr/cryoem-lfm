@@ -1,0 +1,6 @@
+{
+ "sort_on": "path",
+ "sort_regex": "^(?P<s1>mics\\d*)/stack_(?P<i2>\\d+)_motion2_DW\\.mrc$",
+ "sort_key_type": "running_index",
+ "comment": "Three micrograph folders, each with its own running index: mics (476 micrographs, index 1 to 500), mics1 (1524, 2 to 1930), mics2 (1897, 11 to 2160). The indices overlap, so the basename alone would interleave the three collections. Order used: folder (mics, mics1, mics2) then index. Both the folder order and the index being the acquisition counter are assumed; there is no timestamp."
+}

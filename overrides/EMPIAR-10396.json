@@ -1,0 +1,6 @@
+{
+ "sort_on": "path",
+ "sort_regex": "micrographs_(?P<d>\\d+)(?P<b>[A-Za-z]+?)(?:20)?(?P<y>\\d\\d)(?!\\d).*_(?P<i1>\\d+)\\.mrc$",
+ "sort_key_type": "running_index",
+ "comment": "Three sessions named only in the directory (12Nov16, 10April2017, 15May2017); order is session date from the path, then the running index at the end of the micrograph name. No per-exposure timestamp exists."
+}

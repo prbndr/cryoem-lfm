@@ -1,0 +1,24 @@
+{
+ "path_prefix_map": [
+  [
+   "Extract/job028/Micrographs/",
+   "EMPIAR_job028/Particle_stacks_1/"
+  ]
+ ],
+ "extra_base_dirs": [
+  "EMPIAR_job028/Particle_stacks_2/",
+  "EMPIAR_job028/Particle_stacks_3/",
+  "EMPIAR_job028/Particle_stacks_4/",
+  "EMPIAR_job028/Particle_stacks_5/",
+  "EMPIAR_job028/Particle_stacks_6/",
+  "EMPIAR_job028/Particle_stacks_7/",
+  "EMPIAR_job028/Particle_stacks_8/"
+ ],
+ "sort_regex": "_(?P<i1>\\d+)\\.mrc$",
+ "sort_key_type": "running_index",
+ "comment": "Single name prefix deltaKsgAimmature30S_plusKsgA_NNNNN (0 to 10519, 9867 present). The 5-digit index is ASSUMED to be the acquisition counter; there is no timestamp. Stacks are deposited in eight folders Particle_stacks_1..8; the earliest indices are expected in Particle_stacks_1. Two deposited stacks (indices 00064 and 00099) are 4096-byte stubs (header nz 92 and 101, content length 4096), so their 193 particles cannot be fetched; exclude_stacks drops them. exclude_stacks is understood only by tools/build_manifest_shard6.py; the shared tool reports it as an unknown key and would list those particles again.",
+ "exclude_stacks": [
+  "deltaKsgAimmature30S_plusKsgA_00064.mrcs",
+  "deltaKsgAimmature30S_plusKsgA_00099.mrcs"
+ ]
+}

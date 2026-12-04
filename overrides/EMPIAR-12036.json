@@ -1,0 +1,5 @@
+{
+ "particle_file_url": "https://ftp.ebi.ac.uk/empiar/world_availability/12036/data/ALYREF-EJC/particle_stack/restacked_particles.cs",
+ "companion_url": "https://ftp.ebi.ac.uk/empiar/world_availability/12036/data/ALYREF-EJC/particle_stack/J66_passthrough_particles.cs",
+ "comment": "J66_particles.csg says blob comes from restacked_particles.cs and location, ctf and alignments from J66_passthrough_particles.cs. The restacked file holds blob/path and blob/idx; the micrograph path is joined on uid from the passthrough."
+}
