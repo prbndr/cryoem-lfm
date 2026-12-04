@@ -1,0 +1,13 @@
+# Base model weights: download from HuggingFace (see README)
+models/
+
+# Large EMPIAR star files: fetch with scripts/fetch_empiar.sh
+empiar/*.star
+
+# Python
+__pycache__/
+*.pyc
+
+# Install logs
+pip.log
+pip_torch.log

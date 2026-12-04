@@ -1,0 +1,28 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   1%|          | 1/148 [00:00<00:21,  6.93it/s]Loading weights:  46%|████▌     | 68/148 [00:00<00:00, 322.69it/s]Loading weights:  76%|███████▌  | 112/148 [00:00<00:00, 362.45it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 341.10it/s]
+trainable params: 5,996,544 || all params: 360,480,512 || trainable%: 1.6635
+/usr/local/lib/python3.13/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+step 0/200 loss 1.176 18s
+step 10/200 loss 0.186 186s
+step 20/200 loss 1.041 354s
+step 30/200 loss 0.153 522s
+step 40/200 loss 0.200 692s
+step 50/200 loss 0.188 861s
+step 60/200 loss 0.133 1034s
+step 70/200 loss 0.264 1207s
+step 80/200 loss 0.188 1389s
+step 90/200 loss 0.244 1574s
+step 100/200 loss 0.179 1751s
+step 110/200 loss 0.184 1921s
+step 120/200 loss 0.210 2086s
+step 130/200 loss 0.197 2258s
+step 140/200 loss 0.124 2427s
+step 150/200 loss 0.234 2589s
+step 160/200 loss 0.241 2753s
+step 170/200 loss 0.176 2913s
+step 180/200 loss 0.162 3076s
+step 190/200 loss 0.223 3240s
+saved adapters/lfm350

@@ -1,0 +1,10 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   1%|          | 1/148 [00:00<00:16,  9.01it/s]Loading weights:  41%|████      | 60/148 [00:00<00:00, 335.21it/s]Loading weights:  70%|███████   | 104/148 [00:00<00:00, 367.97it/s]Loading weights:  97%|█████████▋| 143/148 [00:00<00:00, 375.77it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 333.27it/s]
+trainable params: 5,996,544 || all params: 360,480,512 || trainable%: 1.6635
+/usr/local/lib/python3.13/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+step 0/4 loss 1.296 17s
+saved adapters/tmp
+EXIT 0

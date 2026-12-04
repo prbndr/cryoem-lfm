@@ -1,0 +1,12 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   1%|          | 1/148 [00:00<00:18,  8.00it/s]Loading weights:  46%|████▌     | 68/148 [00:00<00:00, 355.51it/s]Loading weights:  81%|████████  | 120/148 [00:00<00:00, 422.33it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 372.04it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+0
+200
+400
+600
+800
+1000
+1200
+AUC 0.566  acc@0 0.572  bal@0 0.555  frac_keep@0 0.665
+EXIT 0

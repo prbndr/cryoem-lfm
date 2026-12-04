@@ -1,0 +1,7 @@
+torch>=2.4
+transformers>=4.54
+peft>=0.14
+starfile>=0.5
+pandas
+numpy
+scikit-learn
