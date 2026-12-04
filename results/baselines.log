@@ -1,0 +1,25 @@
+held out: 1372 micrographs, 55.3% contributed
+
+median CTF fit resolution
+  contributed      3.71 A
+  did not          3.40 A
+  AUC treating lower-is-better: 0.445
+  (below 0.5 means the conventional ranking is inverted)
+
+CTF fit resolution cutoff
+  <=  3 A   passes   7.7%   bal.acc 0.473
+  <=  4 A   passes  64.9%   bal.acc 0.484
+  <=  5 A   passes  78.8%   bal.acc 0.566
+  <=  6 A   passes  84.1%   bal.acc 0.578
+  <=  8 A   passes  87.0%   bal.acc 0.560
+  <= 10 A   passes  88.7%   bal.acc 0.556
+
+total motion cutoff
+  <=  5 A   passes  13.1%   bal.acc 0.526
+  <= 10 A   passes  75.3%   bal.acc 0.521
+  <= 20 A   passes  99.3%   bal.acc 0.497
+  <= 45 A   passes 100.0%   bal.acc 0.500
+
+combined rules
+  facility rule   (CTF<=4, motion<=20)   passes  64.7%   bal.acc 0.483
+  published default (CTF<=6, motion<=45)   passes  84.1%   bal.acc 0.578

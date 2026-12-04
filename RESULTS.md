@@ -13,7 +13,8 @@ Can a small model, post-trained on a facility's own outcomes, decide which micro
 
 | Method | AUC | Balanced acc. |
 |---|---|---|
-| Standard rule (CTF < 4 Å, motion < 20 Å) | n/a | 0.48 |
+| Facility rule of thumb (CTF ≤ 4 Å, motion ≤ 20 Å) | n/a | 0.483 |
+| Published pipeline default (CTF ≤ 6 Å, motion ≤ 45 Å) | n/a | 0.578 |
 | LFM2-350M zero-shot | 0.48 | 0.50 (says keep for everything) |
 | **LFM2-350M + LoRA SFT** (1,600 examples, 1 epoch, CPU) | **0.57** | **0.56** |
 | Gradient-boosted trees, same 1,600 examples | 0.67 | 0.61 |
@@ -21,7 +22,7 @@ Can a small model, post-trained on a facility's own outcomes, decide which micro
 Per-grid-square AUC for the fine-tuned model ranged from 0.52 to 0.73.
 
 ## What it means
-1. **The usual threshold rule is worse than chance here.** Micrographs that produced particles had *worse* CTF fits (median 3.85 Å vs 3.33 Å). Thin or empty ice fits cleanly and has no protein.
+1. **CTF fit quality is non-monotonic against usefulness.** Micrographs that produced particles had *worse* CTF fits (median 3.71 Å vs 3.40 Å); scoring by fit resolution gives AUC 0.445, below chance. Thin or empty ice fits cleanly and has no protein. Tightening the cutoff from 6 Å to 4 Å drops balanced accuracy from 0.578 to 0.484. See `baselines.py`.
 2. **Post-training works:** the model went from chance to a real signal using one CPU-hour of LoRA.
 3. **It doesn't justify an LLM for this input.** On eight numbers, a tree model wins at a fraction of the cost. A language model earns its place when the input is richer: the micrograph or power spectrum itself (LFM2-VL), session logs, operator notes, or when the output is an action plus an explanation.
 4. **The ceiling is in the features.** Both models top out because summary stats miss what an expert sees in the image. Next step: thumbnails and power spectra into LFM2-VL, with the same outcome labels and the same grid-square split.
