@@ -1,0 +1,6 @@
+{
+ "extra_base_dirs": ["EMPAIR_Extract_job030/Particle_stacks_1/", "EMPAIR_Extract_job030/Particle_stacks_2/", "EMPAIR_Extract_job030/Particle_stacks_3/"],
+ "sort_key_type": "running_index",
+ "sort_regex": "_(?P<i1>\\d{5})\\.mrc$",
+ "comment": "Per-micrograph stacks are deposited as data/EMPAIR_Extract_job030/Particle_stacks_{1,2,3}/30S_Cont_Jingyu_NNNNN.mrcs while the star says Extract/job030/Micrographs/. Micrograph names carry only a 5 digit running index (no timestamp)."
+}

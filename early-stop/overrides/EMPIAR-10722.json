@@ -1,0 +1,4 @@
+{
+ "comment": "The star names the stack final_particles.mrcs.mrcs (doubled extension); the deposited file is data/final_particles.mrcs with nz 274333 equal to the row count. Slice numbers are taken from rlnImageName as written. Names carry month and day but no year (Sep02 to Sep03), so timestamps use the placeholder year 2000.",
+ "path_prefix_map": [["final_particles.mrcs.mrcs", "final_particles.mrcs"]]
+}

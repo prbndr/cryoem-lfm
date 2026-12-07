@@ -1,0 +1,6 @@
+{
+ "path_prefix_map": [["J66/extract/", "particle_images_20deg_J66/"], ["J71/extract/", "particle_images_0deg_J71/"]],
+ "sort_regex": "(?P<s1>AM\\d+-\\d+)_(?P<i1>\\d+)_(?P<i2>\\d+)\\.mrc$",
+ "sort_key_type": "running_index",
+ "comment": "Names are <cryoSPARC uid>_<grid>_<index>_0001.mrc. Sort is grid label (AM51-4 = 0 degree collection, then AM52-2 = 20 degree collection), then the running index. The index is ASSUMED to be the acquisition counter; the relative order of the two collections is not given by the names (AM51-4 placed first by label only)."
+}

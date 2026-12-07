@@ -1,13 +1,19 @@
+# --- triage/ ---
 # Base model weights: download from HuggingFace (see README)
+triage/models/
 models/
+# Large EMPIAR star files: fetch with triage/scripts/fetch_empiar.sh
+triage/empiar/*.star
 
-# Large EMPIAR star files: fetch with scripts/fetch_empiar.sh
-empiar/*.star
+# --- early-stop/ ---
+# Particle metadata downloaded by tools/build_manifest.py
+early-stop/stars/
+early-stop/data/raw/
+early-stop/manifests/cache/
 
-# Python
+# --- general ---
 __pycache__/
 *.pyc
-
-# Install logs
+.DS_Store
 pip.log
 pip_torch.log

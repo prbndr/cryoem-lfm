@@ -1,0 +1,6 @@
+{
+ "comment": "Deposited stack file names carry a space where the star has '+' (X+0Y-1-2 became 'X 0Y-1-2'). No rlnMicrographName column; the sort key is the SerialEM-style stack_NNNNN counter in the stack file name, then the multishot position.",
+ "path_regex_sub": [["\\+", " "]],
+ "sort_regex": "_stack_(\\d+)_X([+-]\\d+)Y([+-]\\d+)-(\\d+)_",
+ "sort_key_type": "running_index"
+}

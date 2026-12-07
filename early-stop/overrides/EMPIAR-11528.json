@@ -1,0 +1,13 @@
+{
+  "comment": "Star paths are Extract/job026/Micrographs/KsgA_NNNNN_h-s.mrcs; the deposit splits the per-micrograph stacks over EMPIAR_Extract_job026/Particle_stacks_1..5. A listing of Particle_stacks_1 (2026-12-01) showed 5004 stacks with indices 00000 to 05202, each index used once, so the first 20000 particles in index order all resolve there. Sort key is the 5 digit running index; the h-s suffix is the multi-shot position and is kept as a tie breaker only. That the index follows acquisition order is inferred from the naming; no raw micrographs or timestamps are deposited.",
+  "path_prefix_map": [["Extract/job026/Micrographs/", "EMPIAR_Extract_job026/Particle_stacks_1/"]],
+  "extra_base_dirs": [
+    "EMPIAR_Extract_job026/Particle_stacks_1",
+    "EMPIAR_Extract_job026/Particle_stacks_2",
+    "EMPIAR_Extract_job026/Particle_stacks_3",
+    "EMPIAR_Extract_job026/Particle_stacks_4",
+    "EMPIAR_Extract_job026/Particle_stacks_5"
+  ],
+  "sort_regex": "KsgA_(?P<i1>\\d+)_(?P<i2>\\d+)-(?P<i3>\\d+)",
+  "sort_key_type": "running_index"
+}

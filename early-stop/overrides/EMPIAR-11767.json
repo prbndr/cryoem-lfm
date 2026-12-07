@@ -1,0 +1,5 @@
+{
+ "sort_regex": "_(?P<i1>\\d+)-(?P<i2>\\d+)_(?P<i3>\\d{4})\\.mrc$",
+ "sort_key_type": "running_index",
+ "comment": "SerialEM names: session date, navigator item A-B, 4-digit index restarting per item. Order is A, then B, then index, all numeric. Approximate: assumes navigator items were acquired in label order; no clock time in the star. Only the first session star (20230109shiny.star) is used; 20230124shiny.star and 20230224shiny.star are later sessions."
+}
