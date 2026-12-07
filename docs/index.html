@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="The CTF fit cutoff used to discard cryo-EM micrographs scores below chance against whether a micrograph actually contributed to a structure.">
+<style>:root{color-scheme:light dark}body{margin:0}img{max-width:100%}</style>
+<title>CTF Threshold Inversion</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;600&display=swap">
+<style>
+/* Layout: single reading column, one full-width figure, data in ruled tables */
+:root {
+  --bg: #fbfbfa;
+  --surface: #ffffff;
+  --rule: #d9dbd9;
+  --rule-faint: #ebecea;
+  --ink: #16191a;
+  --ink-2: #4a5154;
+  --ink-3: #767d80;
+  --accent: #10686e;
+  --accent-soft: #e0efef;
+  --alarm: #9b4a21;
+  --alarm-soft: #f3e7df;
+  --serif: "IBM Plex Serif", Georgia, serif;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121516;
+    --surface: #191d1e;
+    --rule: #333a3c;
+    --rule-faint: #242a2b;
+    --ink: #e6e9e8;
+    --ink-2: #a8b0b2;
+    --ink-3: #7d8689;
+    --accent: #52c3c9;
+    --accent-soft: #15302f;
+    --alarm: #d8865b;
+    --alarm-soft: #2d201a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121516;
+  --surface: #191d1e;
+  --rule: #333a3c;
+  --rule-faint: #242a2b;
+  --ink: #e6e9e8;
+  --ink-2: #a8b0b2;
+  --ink-3: #7d8689;
+  --accent: #52c3c9;
+  --accent-soft: #15302f;
+  --alarm: #d8865b;
+  --alarm-soft: #2d201a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+}
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 56px 80px;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin: 0 0 14px;
+}
+h1 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(30px, 6vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  margin: 0 0 18px;
+}
+.standfirst {
+  font-size: 18.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  margin: 0 0 8px;
+  max-width: 62ch;
+}
+h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 23px;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  margin: 52px 0 14px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+h3 {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  margin: 30px 0 8px;
+}
+p { margin: 0 0 15px; max-width: 68ch; }
+strong { font-weight: 600; }
+a { color: var(--accent); text-underline-offset: 2px; }
+
+.lede {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--alarm);
+  border-radius: 3px;
+  padding: 18px 20px;
+  margin: 30px 0;
+}
+.lede p { margin: 0; }
+.lede p + p { margin-top: 10px; }
+
+code, .num {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+}
+code {
+  background: var(--rule-faint);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+/* figure */
+figure { margin: 30px 0; }
+.chartbox {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 18px 10px 10px;
+  overflow-x: auto;
+}
+.chartbox svg { display: block; width: 100%; min-width: 440px; height: auto; }
+.charttitle {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 2px;
+  padding: 0 10px;
+}
+.chartsub {
+  font-size: 13.5px;
+  color: var(--ink-2);
+  margin: 0 0 10px;
+  padding: 0 10px;
+  max-width: none;
+}
+figcaption {
+  font-size: 13.5px;
+  color: var(--ink-3);
+  margin-top: 10px;
+  max-width: 68ch;
+}
+#tip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.45;
+  padding: 6px 9px;
+  border-radius: 4px;
+  white-space: nowrap;
+  transform: translate(-50%, -115%);
+  opacity: 0;
+  transition: opacity .12s;
+}
+#tip.on { opacity: 1; }
+
+/* tables */
+.tablewrap { overflow-x: auto; margin: 22px 0; }
+table { border-collapse: collapse; width: 100%; min-width: 440px; font-size: 14.5px; }
+caption {
+  text-align: left;
+  font-size: 13px;
+  color: var(--ink-3);
+  padding-bottom: 8px;
+}
+th, td {
+  text-align: left;
+  padding: 9px 14px 9px 0;
+  border-bottom: 1px solid var(--rule-faint);
+}
+thead th {
+  font-size: 11.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 500;
+  border-bottom: 1px solid var(--rule);
+}
+td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+tr.flag td { color: var(--alarm); }
+tr.best td { font-weight: 600; }
+tbody tr:last-child td { border-bottom: 0; }
+
+ul { margin: 0 0 15px; padding-left: 20px; max-width: 68ch; }
+li { margin-bottom: 7px; }
+
+.foot {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
+  color: var(--ink-3);
+}
+.foot p { max-width: 68ch; }
+</style>
+
+</head>
+<body>
+<div class="page">
+
+  <p class="eyebrow">EMPIAR-10943 · 1,372 held-out micrographs</p>
+  <h1>The cryo-EM quality threshold runs backwards</h1>
+  <p class="standfirst">Facilities discard micrographs on a CTF fit cutoff. Nobody has checked whether that cutoff predicts which micrographs end up contributing to a structure. On this dataset it does the opposite.</p>
+
+  <div class="lede">
+    <p>Micrographs that contributed particles to the final deposited map had <strong>worse</strong> CTF fits than those that didn't: <span class="num">3.71 Å</span> median against <span class="num">3.40 Å</span>.</p>
+    <p>Scoring micrographs by fit resolution, assuming lower is better, gives <strong>AUC <span class="num">0.445</span></strong>. Below chance. The conventional ranking is inverted.</p>
+  </div>
+
+  <p>Thin or empty ice fits beautifully and contains no protein. That is the whole mechanism, and it means a quality metric that works at the extremes fails in the range where the decisions actually get made.</p>
+
+  <h2>Tightening the cutoff makes selection worse</h2>
+
+  <figure>
+    <div class="chartbox">
+      <p class="charttitle">Balanced accuracy against CTF fit cutoff</p>
+      <p class="chartsub">Does a micrograph passing the cutoff predict that it contributed to the final map?</p>
+      <svg viewBox="0 0 720 392" role="img" aria-label="Balanced accuracy peaks at a 6 Å CTF cutoff at 0.578 and falls below chance at 4 Å and 3 Å.">
+        <!-- below-chance region -->
+        <rect x="64" y="218" width="546" height="114" fill="var(--alarm-soft)"/>
+        <!-- gridlines -->
+        <g stroke="var(--rule-faint)" stroke-width="1">
+          <line x1="64" y1="28" x2="610" y2="28"/>
+          <line x1="64" y1="123" x2="610" y2="123"/>
+          <line x1="64" y1="313" x2="610" y2="313"/>
+        </g>
+        <!-- axes -->
+        <line x1="64" y1="332" x2="610" y2="332" stroke="var(--rule)" stroke-width="1"/>
+        <!-- chance line -->
+        <line x1="64" y1="218" x2="610" y2="218" stroke="var(--alarm)" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="618" y="215" fill="var(--alarm)" font-family="var(--mono)" font-size="11.5">chance</text>
+        <text x="618" y="229" fill="var(--alarm)" font-family="var(--mono)" font-size="11.5">0.500</text>
+        <!-- y labels -->
+        <g fill="var(--ink-3)" font-family="var(--mono)" font-size="11.5" text-anchor="end">
+          <text x="52" y="32">0.60</text>
+          <text x="52" y="127">0.55</text>
+          <text x="52" y="222">0.50</text>
+          <text x="52" y="317">0.45</text>
+        </g>
+        <!-- series -->
+        <polyline points="64,269.3 142,248.4 220,92.6 298,69.8 454,104 610,111.6"
+                  fill="none" stroke="var(--accent)" stroke-width="2"
+                  stroke-linejoin="round" stroke-linecap="round"/>
+        <!-- markers -->
+        <g id="pts" fill="var(--accent)" stroke="var(--surface)" stroke-width="2">
+          <circle cx="64"  cy="269.3" r="5" data-c="3"  data-v="0.473" data-p="7.7%"/>
+          <circle cx="142" cy="248.4" r="5" data-c="4"  data-v="0.484" data-p="64.9%"/>
+          <circle cx="220" cy="92.6"  r="5" data-c="5"  data-v="0.566" data-p="78.8%"/>
+          <circle cx="298" cy="69.8"  r="6.5" data-c="6" data-v="0.578" data-p="84.1%"/>
+          <circle cx="454" cy="104"   r="5" data-c="8"  data-v="0.560" data-p="87.0%"/>
+          <circle cx="610" cy="111.6" r="5" data-c="10" data-v="0.556" data-p="88.7%"/>
+        </g>
+        <!-- direct labels -->
+        <text x="298" y="54" fill="var(--ink)" font-family="var(--mono)" font-size="12" font-weight="500" text-anchor="middle">0.578</text>
+        <text x="79" y="262" fill="var(--alarm)" font-family="var(--mono)" font-size="12" font-weight="500">0.473</text>
+        <!-- x labels -->
+        <g fill="var(--ink-3)" font-family="var(--mono)" font-size="11.5" text-anchor="middle">
+          <text x="64" y="352">3</text>
+          <text x="142" y="352">4</text>
+          <text x="220" y="352">5</text>
+          <text x="298" y="352">6</text>
+          <text x="454" y="352">8</text>
+          <text x="610" y="352">10</text>
+        </g>
+        <text x="337" y="380" fill="var(--ink-2)" font-family="var(--sans)" font-size="12.5" text-anchor="middle">CTF fit cutoff (Å)</text>
+        <text x="64" y="380" fill="var(--ink-3)" font-family="var(--sans)" font-size="11.5">stricter</text>
+        <text x="610" y="380" fill="var(--ink-3)" font-family="var(--sans)" font-size="11.5" text-anchor="end">looser</text>
+      </svg>
+      <div id="tip"></div>
+    </div>
+    <figcaption>A facility tightening its CTF threshold to improve data quality is, on this dataset, monotonically destroying its own selection accuracy from 6 Å down. Total motion carries nothing: a 45 Å cutoff passes 100% of micrographs and a 20 Å cutoff passes 99.3%.</figcaption>
+  </figure>
+
+  <h2>The label is the method</h2>
+
+  <p>Most micrograph quality work labels on CTF fit and motion, which are proxies. Here the label is an outcome: <strong>did this micrograph contribute at least one particle to the final deposited 3D refinement?</strong> Answering that means tracing the RELION job lineage backwards from the deposited map through extraction to the original micrograph. 58.6% of micrographs clear that bar.</p>
+
+  <p>Splits are by <strong>grid square</strong> rather than at random, so the model cannot learn a hole from its neighbours. Fifteen squares, 2,628 train, 1,372 held out.</p>
+
+  <h2>What the models do with it</h2>
+
+  <div class="tablewrap">
+    <table>
+      <caption>1,372 held-out micrographs, eight summary features</caption>
+      <thead>
+        <tr><th>Method</th><th class="n">AUC</th><th class="n">Balanced acc.</th></tr>
+      </thead>
+      <tbody>
+        <tr class="flag"><td>Facility rule of thumb (CTF ≤ 4 Å, motion ≤ 20 Å)</td><td class="n">—</td><td class="n">0.483</td></tr>
+        <tr class="best"><td>Published pipeline default (CTF ≤ 6 Å, motion ≤ 45 Å)</td><td class="n">—</td><td class="n">0.578</td></tr>
+        <tr><td>LFM2-350M zero-shot</td><td class="n">0.480</td><td class="n">0.500</td></tr>
+        <tr><td>LFM2-350M + LoRA SFT</td><td class="n">0.570</td><td class="n">0.560</td></tr>
+        <tr><td>Gradient-boosted trees</td><td class="n">0.670</td><td class="n">0.610</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>LoRA fine-tuning moved the model from chance to real signal with 6M trainable parameters, 1,600 examples, one epoch, two CPU cores, about 55 minutes. That is a statement about how cheap adaptation has become, not about this being the right model for this input.</p>
+
+  <p>It is not. On eight numbers a tree wins at a fraction of the cost, and a single well-chosen threshold beats the fine-tuned model outright. The ceiling is in the features: summary statistics miss what an experienced microscopist sees in the image. The next version has to take the micrograph or its power spectrum, which means a vision model.</p>
+
+  <h3>A note on the baseline</h3>
+  <p>The first version of this work compared against CTF ≤ 4 Å, a strict facility rule, and reported that the model beat it. Testing against the cutoff that shipped pipelines actually use reversed that conclusion. The baseline you pick decides what you find, which is the same failure the rest of this page is about.</p>
+
+  <h2>Two scales of the same question</h2>
+
+  <p>The repository holds a second track, <a href="https://github.com/prbndr/cryoem-lfm/tree/main/early-stop">early-stop</a>, asking whether the first few thousand particles of a session predict how the session ends. Same question one level up: triage decides which frames to keep, early stopping decides when to stop collecting.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th></th><th>triage</th><th>early-stop</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Unit</td><td>one micrograph</td><td>one session</td></tr>
+        <tr><td>Label</td><td>contributed to the final map</td><td>deposited EMDB resolution</td></tr>
+        <tr><td>Coverage</td><td>1 dataset</td><td>60 candidates</td></tr>
+        <tr><td>State</td><td>result in hand</td><td>prep done, test not run</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>They are complementary for a reason that is itself a finding. The triage label is micrograph-level, so it needs the depositor to have uploaded their intermediate processing. Scanning all sixty early-stop candidates, <strong>45 have no processing metadata whatsoever</strong> and exactly one carries a full RELION project with CtfFind output. The early-stop label comes from EMDB and exists for all sixty.</p>
+
+  <p>So one framing scales and the other labels rigorously. The experiment neither can run alone is early-particle scoring against final resolution across the sixty, with quality defined by downstream survival rather than by a heuristic.</p>
+
+  <h2>What this does not show</h2>
+
+  <ul>
+    <li>One dataset, one specimen type (helical filaments), one seed, 1,600 of 2,628 available training examples.</li>
+    <li>"Contributed to the final map" bundles micrograph quality together with picking and classification decisions made by whoever processed the data. The label carries their choices as well as the specimen's.</li>
+    <li>Every deposited dataset is one that worked. There is no failed session anywhere in this, and a deposited resolution partly reflects how hard the authors pushed the processing. This can show that early signal exists. It says little about the sessions a facility most wants predicted.</li>
+  </ul>
+
+  <p>The data that would answer that sits on facility drives and is almost never published, which is the argument for post-training where the data is rather than moving the data to the model.</p>
+
+  <div class="foot">
+    <p>Code, data and the trained adapter: <a href="https://github.com/prbndr/cryoem-lfm">github.com/prbndr/cryoem-lfm</a>. Run <code>baselines.py</code> for the full threshold sweep.</p>
+    <p>Micrograph triage by Pradeep Bandaru. The early-stop track is <a href="https://github.com/aaronkanzer">Aaron Kanzer</a>'s work. Data from <a href="https://www.ebi.ac.uk/empiar/EMPIAR-10943/">EMPIAR-10943</a> and EMDB. Base model <a href="https://huggingface.co/LiquidAI/LFM2-350M">LFM2-350M</a>.</p>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var tip = document.getElementById("tip");
+  var box = tip.parentElement;
+  var pts = document.querySelectorAll("#pts circle");
+
+  pts.forEach(function (c) {
+    c.style.cursor = "crosshair";
+    c.addEventListener("pointerenter", function () {
+      var r = c.getBoundingClientRect(), b = box.getBoundingClientRect();
+      tip.innerHTML = "CTF ≤ " + c.dataset.c + " Å<br>bal. acc " + c.dataset.v +
+                      "<br>passes " + c.dataset.p;
+      tip.style.left = (r.left + r.width / 2 - b.left) + "px";
+      tip.style.top = (r.top - b.top) + "px";
+      tip.classList.add("on");
+    });
+    c.addEventListener("pointerleave", function () { tip.classList.remove("on"); });
+  });
+})();
+</script>
+
+</body>
+</html>
