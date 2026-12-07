@@ -15,7 +15,7 @@ from fmt import messages, session_medians, BANDS
 
 ap = argparse.ArgumentParser()
 ap.add_argument("model_dir"); ap.add_argument("out")
-ap.add_argument("--adapter"); ap.add_argument("--n", type=int); ap.add_argument("--task", default="band")
+ap.add_argument("--adapter"); ap.add_argument("--n", type=int); ap.add_argument("--task", default="band"); ap.add_argument("--features", default="all")
 a = ap.parse_args()
 torch.set_num_threads(2)
 
@@ -40,7 +40,7 @@ def run(split):
     rows = []
     with torch.no_grad():
         for i, (_, r) in enumerate(sub.iterrows()):
-            p = tok.apply_chat_template(messages(r, med, False, a.task),
+            p = tok.apply_chat_template(messages(r, med, False, a.task, a.features),
                                         tokenize=False, add_generation_prompt=True)
             enc = tok(p, return_tensors="pt", add_special_tokens=False)
             lp = torch.log_softmax(model(**enc).logits[0, -1], -1)[ids]

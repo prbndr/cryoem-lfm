@@ -1,0 +1,22 @@
+train 2268  calib 360  eval 1372
+
+BINARY keep/reject
+  AUC                            0.686
+  bal.acc @ calibrated thr 0.51  0.615
+  bal.acc @ 0.50                 0.617
+
+BAND none/low/medium/high
+  4-way accuracy                 0.431
+  within one band                0.662
+  AUC (keep vs expected yield)   0.649
+  Spearman(expected, true band)  0.273
+
+  permutation importance (band task):
+    rlnCtfFigureOfMerit        +0.0882
+    rlnCtfMaxResolution        +0.0615
+    rlnDefocusU                +0.0194
+    rlnDefocusV                +0.0138
+    rlnCtfAstigmatism          +0.0101
+    rlnAccumMotionTotal        -0.0029
+    rlnAccumMotionLate         -0.0054
+    rlnAccumMotionEarly        -0.0055

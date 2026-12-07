@@ -1,0 +1,18 @@
+features            binary AUC   bal.acc
+all 8                    0.686     0.617
+CTF only (5)             0.684     0.643
+FOM + maxres             0.660     0.595
+FOM alone                0.520     0.527
+motion only (3)          0.508     0.505
+
+4-way majority-class baseline: 0.447  (trees got 0.431)
+
+Spearman of each feature against yield band:
+  rlnCtfMaxResolution        +0.057
+  rlnCtfFigureOfMerit        +0.150
+  rlnCtfAstigmatism          +0.030
+  rlnDefocusU                -0.140
+  rlnDefocusV                -0.140
+  rlnAccumMotionTotal        -0.075
+  rlnAccumMotionEarly        -0.106
+  rlnAccumMotionLate         -0.037
