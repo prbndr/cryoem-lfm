@@ -17,3 +17,6 @@ __pycache__/
 .DS_Store
 pip.log
 pip_torch.log
+
+# in-flight run logs
+triage/results/run_*.log
