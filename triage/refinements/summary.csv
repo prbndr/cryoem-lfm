@@ -1,0 +1,7 @@
+policy,micrographs,particles,reached_map,purity
+all,1372,100101,89499,0.894
+ctf6,1154,99270,88670,0.893
+ctf4,891,69069,60415,0.875
+ctf_strict_budget,891,69069,60415,0.875
+random_budget,965,68746,61856,0.9
+oracle_budget,227,68926,63130,0.916

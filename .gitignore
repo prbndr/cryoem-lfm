@@ -20,3 +20,7 @@ pip_torch.log
 
 # in-flight run logs
 triage/results/run_*.log
+
+# generated particle subsets (large) and refinement outputs
+triage/refinements/*.star
+triage/refinements/out_*/
