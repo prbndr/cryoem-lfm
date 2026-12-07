@@ -1,42 +1,79 @@
-"""Score keep vs reject by next-token log-probs. Usage: score.py MODEL_DIR [ADAPTER_DIR] OUT_CSV [N]"""
-import sys, torch, pandas as pd, numpy as np
+"""Score the held-out split.
+
+band task  reads first-token log-probs for none/low/medium/high, softmaxes them,
+           and ranks by expected band index (0-3). That expected value is a
+           continuous score, so it gives an AUC directly comparable to the
+           binary run.
+
+The decision threshold is chosen on the calib split (grid squares held out of
+training and never scored for reporting), not on eval.
+"""
+import argparse, torch, numpy as np, pandas as pd
 from transformers import AutoTokenizer, AutoModelForCausalLM
 from sklearn.metrics import roc_auc_score, balanced_accuracy_score, accuracy_score
-from fmt import messages, session_medians
+from fmt import messages, session_medians, BANDS
 
-import argparse
-ap = argparse.ArgumentParser(); ap.add_argument("model_dir"); ap.add_argument("out")
-ap.add_argument("--adapter"); ap.add_argument("--n", type=int)
-a = ap.parse_args(); model_dir, adapter, out, n = a.model_dir, a.adapter, a.out, a.n
+ap = argparse.ArgumentParser()
+ap.add_argument("model_dir"); ap.add_argument("out")
+ap.add_argument("--adapter"); ap.add_argument("--n", type=int); ap.add_argument("--task", default="band")
+a = ap.parse_args()
 torch.set_num_threads(2)
 
-tok = AutoTokenizer.from_pretrained(model_dir)
-model = AutoModelForCausalLM.from_pretrained(model_dir, torch_dtype=torch.float32)
-if adapter:
+tok = AutoTokenizer.from_pretrained(a.model_dir)
+model = AutoModelForCausalLM.from_pretrained(a.model_dir, torch_dtype=torch.float32)
+if a.adapter:
     from peft import PeftModel
-    model = PeftModel.from_pretrained(model, adapter)
+    model = PeftModel.from_pretrained(model, a.adapter)
 model.eval()
 
 d = pd.read_csv("data/e10943_all.csv")
 med = session_medians(d)
-ev = d[d.split == "eval"]
-if n:
-    ev = ev.sample(n, random_state=0)
-k_id = tok.encode("keep", add_special_tokens=False)[0]
-r_id = tok.encode("reject", add_special_tokens=False)[0]
+labels = BANDS if a.task == "band" else ["reject", "keep"]
+ids = [tok.encode(w, add_special_tokens=False)[0] for w in labels]
+assert len(set(ids)) == len(ids), "label first tokens collide"
 
-scores = []
-with torch.no_grad():
-    for i, (_, r) in enumerate(ev.iterrows()):
-        p = tok.apply_chat_template(messages(r, med), tokenize=False, add_generation_prompt=True)
-        ids = tok(p, return_tensors="pt", add_special_tokens=False)
-        lp = torch.log_softmax(model(**ids).logits[0, -1], -1)
-        scores.append((lp[k_id] - lp[r_id]).item())
-        if i % 200 == 0:
-            print(i, flush=True)
-ev = ev.assign(score=scores)
-ev[["k", "grid", "keep", "score"]].to_csv(out, index=False)
-s = np.array(scores)
-thr = np.median(s)  # also report calibrated threshold
-print(f"AUC {roc_auc_score(ev.keep, s):.3f}  acc@0 {accuracy_score(ev.keep, s > 0):.3f}  "
-      f"bal@0 {balanced_accuracy_score(ev.keep, s > 0):.3f}  frac_keep@0 {(s > 0).mean():.3f}")
+
+def run(split):
+    sub = d[d.split == split]
+    if a.n:
+        sub = sub.sample(min(a.n, len(sub)), random_state=0)
+    rows = []
+    with torch.no_grad():
+        for i, (_, r) in enumerate(sub.iterrows()):
+            p = tok.apply_chat_template(messages(r, med, False, a.task),
+                                        tokenize=False, add_generation_prompt=True)
+            enc = tok(p, return_tensors="pt", add_special_tokens=False)
+            lp = torch.log_softmax(model(**enc).logits[0, -1], -1)[ids]
+            prob = torch.softmax(lp, -1).numpy()
+            # expected band index: a continuous relevance score
+            score = float((prob * np.arange(len(labels))).sum())
+            rows.append({"k": r.k, "grid": r.grid, "keep": int(r.keep),
+                         "band_idx": int(r.band_idx), "pred": int(prob.argmax()),
+                         "score": score})
+            if i % 200 == 0:
+                print(f"  {split} {i}/{len(sub)}", flush=True)
+    return pd.DataFrame(rows)
+
+
+cal = run("calib")
+ev = run("eval")
+
+# threshold for keep/reject chosen on calib only
+grid = np.linspace(cal.score.min(), cal.score.max(), 200)
+thr = max(grid, key=lambda t: balanced_accuracy_score(cal.keep, cal.score > t))
+print(f"\nthreshold from calib: {thr:.3f} "
+      f"(calib bal.acc {balanced_accuracy_score(cal.keep, cal.score > thr):.3f})")
+
+ev.to_csv(a.out, index=False)
+auc = roc_auc_score(ev.keep, ev.score)
+print(f"\nEVAL  n={len(ev)}")
+print(f"  AUC (keep vs expected yield)   {auc:.3f}")
+print(f"  bal.acc @ calibrated threshold {balanced_accuracy_score(ev.keep, ev.score > thr):.3f}")
+print(f"  bal.acc @ midpoint             {balanced_accuracy_score(ev.keep, ev.score > np.median(ev.score)):.3f}")
+if a.task == "band":
+    print(f"  band accuracy (4-way)          {accuracy_score(ev.band_idx, ev.pred):.3f}")
+    print(f"  band within one                {(abs(ev.band_idx - ev.pred) <= 1).mean():.3f}")
+    print(f"  Spearman(score, band)          {ev[['score','band_idx']].corr(method='spearman').iloc[0,1]:.3f}")
+    print("\n  confusion (rows true, cols pred):")
+    print(pd.crosstab(ev.band_idx, ev.pred).reindex(index=range(4), columns=range(4), fill_value=0)
+            .rename(index=dict(enumerate(BANDS)), columns=dict(enumerate(BANDS))).to_string())

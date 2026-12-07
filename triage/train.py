@@ -1,4 +1,9 @@
-"""LoRA SFT of LFM2 on micrograph keep/reject. Loss only on the assistant answer token(s)."""
+"""LoRA SFT of LFM2 on micrograph particle yield. Loss only on the answer token(s).
+
+--task band   four ordinal yield classes (default)
+--task binary keep / reject, the original setup
+--n 0 uses every training row.
+"""
 import argparse, time, torch, pandas as pd, numpy as np
 from transformers import AutoTokenizer, AutoModelForCausalLM
 from peft import LoraConfig, get_peft_model
@@ -6,7 +11,7 @@ from fmt import messages, session_medians
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--model", default="models/LFM2-350M"); ap.add_argument("--out", default="adapters/lfm350")
-ap.add_argument("--n", type=int, default=0); ap.add_argument("--epochs", type=float, default=1.0)
+ap.add_argument("--n", type=int, default=0); ap.add_argument("--task", default="band"); ap.add_argument("--epochs", type=float, default=1.0)
 ap.add_argument("--lr", type=float, default=2e-4); ap.add_argument("--bs", type=int, default=8); ap.add_argument("--micro", type=int, default=1)
 a = ap.parse_args()
 torch.manual_seed(0); torch.set_num_threads(2)
@@ -19,12 +24,13 @@ model = get_peft_model(model, cfg); model.print_trainable_parameters()
 model.gradient_checkpointing_enable(); model.enable_input_require_grads()
 
 d = pd.read_csv("data/e10943_all.csv"); med = session_medians(d)
+print("task:", a.task)
 tr = d[d.split == "train"].sample(frac=1, random_state=0)
 if a.n: tr = tr.head(a.n)
 
 def encode(r):
-    full = tok.apply_chat_template(messages(r, med, True), tokenize=False)
-    prompt = tok.apply_chat_template(messages(r, med), tokenize=False, add_generation_prompt=True)
+    full = tok.apply_chat_template(messages(r, med, True, a.task), tokenize=False)
+    prompt = tok.apply_chat_template(messages(r, med, False, a.task), tokenize=False, add_generation_prompt=True)
     ids = tok(full, add_special_tokens=False).input_ids
     p = len(tok(prompt, add_special_tokens=False).input_ids)
     labels = [-100] * p + ids[p:]
