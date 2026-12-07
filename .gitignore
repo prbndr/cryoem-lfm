@@ -24,3 +24,9 @@ triage/results/run_*.log
 # generated particle subsets (large) and refinement outputs
 triage/refinements/*.star
 triage/refinements/out_*/
+
+# logs of the currently running queue; committed with -f once the run ends
+triage/results/train_band.log
+triage/results/train_ctf.log
+triage/results/queue.log
+triage/results/dl_lfm3.log
