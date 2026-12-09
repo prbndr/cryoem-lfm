@@ -30,3 +30,12 @@ triage/results/train_band.log
 triage/results/train_ctf.log
 triage/results/queue.log
 triage/results/dl_lfm3.log
+
+# CtfFind power spectra fetched from EMPIAR by triage/fetch_ps.sh
+# 4,000 files x 1.05MB = ~4.2GB. Public data, re-fetch rather than commit.
+triage/empiar/ps/
+triage/empiar/ps_paths.txt
+triage/empiar/ps_paths_retry.txt
+triage/empiar/ps_fail.txt
+triage/results/fetch_ps.log
+triage/results/lfm3_zs_*.log

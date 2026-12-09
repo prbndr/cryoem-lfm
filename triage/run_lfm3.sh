@@ -1,13 +1,17 @@
 #!/usr/bin/env bash
-# LFM3-1.7B zero-shot capacity probe. Restarted after the container reclaim
-# killed the band LoRA at step 30/284.
+# LFM3-1.7B zero-shot capacity probe.
+# HF_HUB_DISABLE_XET: the Xet CAS backend (cas-server.xethub.hf.co) is not
+# reachable through the egress proxy; this forces the classic HTTP path.
 cd "$(dirname "$0")"
+export HF_HUB_DISABLE_XET=1
 echo "=== downloading LFM3-1.7B ==="
 python3 -c "
 from huggingface_hub import snapshot_download
 snapshot_download('LiquidAI/LFM3-1.7B', local_dir='models/LFM3-1.7B',
-                  allow_patterns=['*.json','*.safetensors','*.jinja','*.txt','*.model'])
+                  allow_patterns=['*.json','*.safetensors','*.jinja','*.txt','*.model'],
+                  max_workers=2)
 " > results/dl_lfm3.log 2>&1 || { echo "DOWNLOAD FAILED"; exit 1; }
+echo "downloaded: $(du -sh models/LFM3-1.7B | cut -f1)"
 echo "=== zero-shot, band task ==="
 python3 score.py models/LFM3-1.7B --task band results/lfm3_zs_band.csv > results/lfm3_zs_band.log 2>&1
 echo "=== zero-shot, binary task ==="
