@@ -16,11 +16,15 @@ from fmt import messages, session_medians, BANDS
 ap = argparse.ArgumentParser()
 ap.add_argument("model_dir"); ap.add_argument("out")
 ap.add_argument("--adapter"); ap.add_argument("--n", type=int); ap.add_argument("--task", default="band"); ap.add_argument("--features", default="all")
+# float32 is the default so the earlier LFM2-350M numbers stay reproducible.
+# Anything at 1B or above needs bfloat16: this box has 7GB, and LFM3-1.7B in
+# float32 wants 6.8GB and gets OOM-killed partway through loading weights.
+ap.add_argument("--dtype", default="float32", choices=["float32", "bfloat16"])
 a = ap.parse_args()
 torch.set_num_threads(2)
 
 tok = AutoTokenizer.from_pretrained(a.model_dir)
-model = AutoModelForCausalLM.from_pretrained(a.model_dir, torch_dtype=torch.float32)
+model = AutoModelForCausalLM.from_pretrained(a.model_dir, dtype=getattr(torch, a.dtype))
 if a.adapter:
     from peft import PeftModel
     model = PeftModel.from_pretrained(model, a.adapter)
