@@ -39,3 +39,11 @@ triage/empiar/ps_paths_retry.txt
 triage/empiar/ps_fail.txt
 triage/results/fetch_ps.log
 triage/results/lfm3_zs_*.log
+triage/empiar/png/
+triage/empiar/ps_eval_paths.txt
+triage/empiar/ps_eval_fail.txt
+triage/results/fetch_ps_eval.log
+triage/results/dl_d1.log
+triage/results/run_d1.log
+triage/results/d1_smoke.csv
+triage/models/
