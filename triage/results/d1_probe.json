@@ -1,0 +1,51 @@
+{
+  "all": [
+    {
+      "C": 0.001,
+      "calib_auc": 0.70875,
+      "eval_auc": 0.7700807479813004,
+      "eval_bal_acc": 0.7199083911791094,
+      "threshold": 0.5099999999999999,
+      "p_sd": 0.25589558482170105
+    },
+    {
+      "C": 0.01,
+      "calib_auc": 0.7239285714285714,
+      "eval_auc": 0.7656419700618595,
+      "eval_bal_acc": 0.72793596826746,
+      "threshold": 0.6,
+      "p_sd": 0.3436141908168793
+    },
+    {
+      "C": 0.1,
+      "calib_auc": 0.73875,
+      "eval_auc": 0.7523728573452331,
+      "eval_bal_acc": 0.6891674930348963,
+      "threshold": 0.57,
+      "p_sd": 0.3599044680595398
+    },
+    {
+      "C": 1.0,
+      "calib_auc": 0.7366071428571428,
+      "eval_auc": 0.7313831043112811,
+      "eval_bal_acc": 0.6346035793549606,
+      "threshold": 0.73,
+      "p_sd": 0.3595007658004761
+    }
+  ],
+  "best_by_calib": {
+    "C": 0.1,
+    "calib_auc": 0.73875,
+    "eval_auc": 0.7523728573452331,
+    "eval_bal_acc": 0.6891674930348963,
+    "threshold": 0.57,
+    "p_sd": 0.3599044680595398
+  },
+  "reference": {
+    "published CTF cutoff": 0.445,
+    "CtfMaxResolution on these rows": 0.455,
+    "trees on 8 scalars": 0.686,
+    "LFM2-350M + LoRA on 8 scalars": 0.57,
+    "d1-2B zero-shot on the spectrum": 0.462
+  }
+}
