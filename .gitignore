@@ -47,3 +47,10 @@ triage/results/dl_d1.log
 triage/results/run_d1.log
 triage/results/d1_smoke.csv
 triage/models/
+
+# Cached d1 vision-tower prefixes: 884 x 256 x 1024 fp16, regenerate with
+# triage/cache_prefix.py rather than committing.
+triage/cache/
+triage/cache_prefix.log
+triage/lora.log
+triage/adapters/*.pt
