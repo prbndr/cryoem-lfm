@@ -17,7 +17,7 @@ Design, forced by two CPU cores:
 Protocol matches score.py and score_d1.py: train on train, pick the threshold on
 calib, report AUC and balanced accuracy on eval, never tuned on eval.
 """
-import argparse, os, sys, time, json
+import argparse, os, re, sys, time, json
 import numpy as np, pandas as pd, torch, torch.nn as nn
 from transformers import AutoModel
 from sklearn.metrics import roc_auc_score, balanced_accuracy_score
@@ -27,13 +27,16 @@ ap.add_argument("--model", default="models/d1-omni-600M")
 ap.add_argument("--cache", default="cache/prefix")
 ap.add_argument("--out", default="results/d1_lora.json")
 ap.add_argument("--adapter", default="adapters/d1_lora.pt")
-ap.add_argument("--rank", type=int, default=16)
+ap.add_argument("--rank", type=int, default=8)
+ap.add_argument("--layer-min", type=int, default=0, help="only LoRA layers with index >= this")
+ap.add_argument("--train-head", action="store_true")
 ap.add_argument("--alpha", type=float, default=32.0)
 ap.add_argument("--lr", type=float, default=2e-4)
 ap.add_argument("--bs", type=int, default=8)
 ap.add_argument("--epochs", type=int, default=3)
 ap.add_argument("--max-minutes", type=float, default=0, help="stop after this long, 0 = no cap")
 ap.add_argument("--seed", type=int, default=0)
+ap.add_argument("--skip-initial", action="store_true")
 a = ap.parse_args()
 
 torch.manual_seed(a.seed)
@@ -96,12 +99,16 @@ class LoRA(nn.Module):
 
 wrapped = 0
 for name, module in list(model.encoder.named_modules()):
+    m = re.search(r"\.(\d+)\.", "." + name + ".")
+    if a.layer_min and (m is None or int(m.group(1)) < a.layer_min):
+        continue
     for child_name, child in list(module.named_children()):
         if isinstance(child, nn.Linear):
             setattr(module, child_name, LoRA(child, a.rank, a.alpha))
             wrapped += 1
-for p in model.head.parameters():
-    p.requires_grad_(True)
+if a.train_head:
+    for p in model.head.parameters():
+        p.requires_grad_(True)
 trainable = [p for p in model.parameters() if p.requires_grad]
 n_tr = sum(p.numel() for p in trainable)
 print(f"LoRA on {wrapped} linears, {n_tr/1e6:.2f}M trainable of {sum(p.numel() for p in model.parameters())/1e6:.0f}M",
@@ -146,7 +153,7 @@ def report(tag):
             "p_mean": float(pe.mean()), "p_sd": float(pe.std())}
 
 # ---------------------------------------------------------------- train
-history = [report("zero-shot, this harness")]
+history = [] if a.skip_initial else [report("zero-shot, this harness")]
 opt = torch.optim.AdamW(trainable, lr=a.lr, weight_decay=0.01)
 lossf = nn.CrossEntropyLoss()
 t0, best, stop = time.time(), None, False
@@ -173,7 +180,7 @@ for ep in range(a.epochs):
     r = report(f"epoch {ep+1}")
     r["train_loss"] = run / max(seen, 1)
     history.append(r)
-    if best is None or r["auc"] > best["auc"]:
+    if best is None or r["auc"] > best.get("auc", 0):
         best = r
         os.makedirs(os.path.dirname(a.adapter), exist_ok=True)
         torch.save({k: v for k, v in model.state_dict().items()
