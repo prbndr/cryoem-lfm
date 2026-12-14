@@ -1,0 +1,7 @@
+{
+  "trees_same_rows_auc": 0.6035793549605705,
+  "trees_same_rows_bal_acc": 0.5508570619067856,
+  "ctfmaxres_same_rows_auc": 0.4550455683052368,
+  "n_train": 436,
+  "n_eval": 298
+}
