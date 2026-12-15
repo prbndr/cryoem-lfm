@@ -40,6 +40,7 @@ triage/empiar/ps_fail.txt
 triage/results/fetch_ps.log
 triage/results/lfm3_zs_*.log
 triage/empiar/png/
+# the six committed examples live in triage/docs_sample/ and are not ignored
 triage/empiar/ps_eval_paths.txt
 triage/empiar/ps_eval_fail.txt
 triage/results/fetch_ps_eval.log

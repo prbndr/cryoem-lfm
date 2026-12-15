@@ -58,6 +58,10 @@ Same label, same splits, but the model gets the image CtfFind already produces.
 
 ### Approach
 
+![Six typical power spectra from EMPIAR-10943](docs_sample/power_spectra_examples.png)
+
+Six typical cases, kept on top and discarded below, picked at each class's median CTF fit rather than from the tails. The kept micrographs have the *worse* fit, 3.75 A median against 3.43 A, which is the non-monotonicity from track 1 shown as pictures. The upper-right quadrant of each panel is CtfFind's own fitted model, so the incumbent's estimate is literally in the image the model is given.
+
 A CTF power spectrum shows concentric Thon rings radiating from the center. How far out they extend before dissolving into noise is what an experienced operator reads in under a second. `rlnCtfMaxResolution` is CtfFind's attempt to compress that into one number, and track 1 showed that number is close to useless on its own. The question is whether the picture carries what the summary drops.
 
 Three things were worth separating, and they need different experiments:
